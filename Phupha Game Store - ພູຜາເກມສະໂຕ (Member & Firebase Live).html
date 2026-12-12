@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html lang="lo" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PHUPHA GAME STORE | ພູຜາເກມສະໂຕ - ເຕີມເກມ & ຊື້-ຂາຍໄອດີ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Lao & Orbitron -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;600;700;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Firebase SDK v10 Compat -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        lao: ['"Noto Sans Lao"', 'sans-serif'],
+                        gaming: ['"Orbitron"', 'sans-serif'],
+                    },
+                    colors: {
+                        esports: {
+                            bg: '#07090f',
+                            card: '#0f1422',
+                            border: '#1e2942',
+                            cyan: '#00f0ff',
+                            purple: '#a855f7',
+                            gold: '#fbbf24'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Lao', sans-serif;
+            background-color: #07090f;
+            color: #f8fafc;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #07090f; }
+        ::-webkit-scrollbar-thumb { background: #1e2942; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
+
+        .glass-panel {
+            background: rgba(15, 20, 34, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 240, 255, 0.14);
+        }
+        .neon-btn-cyan {
+            background: linear-gradient(135deg, #00f0ff 0%, #3b82f6 55%, #a855f7 100%);
+            box-shadow: 0 4px 20px rgba(0, 240, 255, 0.3);
+            transition: all 0.2s ease;
+        }
+        .neon-btn-cyan:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 26px rgba(168, 85, 247, 0.45);
+        }
+        .neon-btn-cyan:active { transform: scale(0.97); }
+
+        .card-hover { transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 240, 255, 0.6);
+            box-shadow: 0 10px 26px -6px rgba(0, 240, 255, 0.22);
+        }
+        .cyber-grid {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="cyber-grid min-h-screen flex flex-col pb-24 md:pb-8">
+
+    <!-- ==================== LIVE ANNOUNCEMENT BANNER ==================== -->
+    <div id="announcement-bar" class="bg-gradient-to-r from-cyan-950 via-indigo-950 to-purple-950 border-b border-cyan-500/30 px-3 py-1.5 text-center">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 text-[11px] sm:text-xs font-bold text-cyan-200">
+            <span class="px-2 py-0.5 rounded-full bg-[#00f0ff] text-slate-950 text-[10px] font-black shrink-0">ປະກາດ</span>
+            <p id="announcement-text" class="truncate">ຍິນດີຕ້ອນຮັບສູ່ Phupha Game Store! ໃສ່ໂຄ້ດ PHUPHA56 ຮັບສ່ວນຫຼຸດທັນທີ 5,000 ກີບ 🔥</p>
+        </div>
+    </div>
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/90">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20 gap-2">
+                <!-- Brand Logo -->
+                <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="navigateTo('home')">
+                    <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-gradient-to-br from-[#00f0ff] via-blue-600 to-[#a855f7] flex items-center justify-center shadow-lg shadow-cyan-500/25">
+                        <i data-lucide="gamepad-2" class="w-6 h-6 text-slate-950 stroke-[2.5]"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-gaming font-black text-sm sm:text-lg md:text-xl tracking-wider bg-gradient-to-r from-[#00f0ff] via-white to-[#a855f7] bg-clip-text text-transparent">
+                            PHUPHA STORE
+                        </h1>
+                        <div class="flex items-center gap-1.5 -mt-0.5">
+                            <span id="db-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="db-status-text" class="text-[10px] sm:text-[11px] text-slate-400 font-medium">ກຳລັງເຊື່ອມຕໍ່...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold text-[#00f0ff] bg-cyan-500/10 transition">
+                        ໜ້າຫຼັກ
+                    </button>
+                    <button onclick="navigateTo('topup')" data-nav="topup" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
+                        ເຕີມເກມ
+                    </button>
+                    <button onclick="navigateTo('accounts')" data-nav="accounts" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
+                        ຊື້ໄອດີເກມ
+                    </button>
+                    <button onclick="navigateTo('history')" data-nav="history" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold text-slate-300 hover:text-white hover:bg-slate-800/60 transition flex items-center gap-1.5">
+                        <span>ປະຫວັດ</span>
+                        <span id="desktop-order-count" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-purple-600 text-white">0</span>
+                    </button>
+                    <button onclick="openSupportModal()" class="px-3.5 py-2 rounded-xl text-sm font-bold text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
+                        ຕິດຕໍ່/ວິທີຊື້
+                    </button>
+                </nav>
+
+                <!-- Right Actions: Member Auth & Admin -->
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <!-- Member Login Button (Shown when logged out) -->
+                    <button id="header-login-btn" onclick="openAuthModal('login')" class="neon-btn-cyan px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-950 flex items-center gap-1.5">
+                        <i data-lucide="log-in" class="w-4 h-4"></i>
+                        <span>ເຂົ້າສູ່ລະບົບ</span>
+                    </button>
+
+                    <!-- Member Profile Pill (Shown when logged in) -->
+                    <button id="header-profile-btn" onclick="navigateTo('profile')" class="hidden items-center gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 transition">
+                        <div id="header-avatar" class="w-7 h-7 rounded-lg bg-gradient-to-br from-[#00f0ff] to-[#a855f7] text-slate-950 font-black text-xs flex items-center justify-center uppercase">
+                            P
+                        </div>
+                        <div class="text-left max-w-[90px] sm:max-w-[130px]">
+                            <p id="header-username" class="text-xs font-extrabold text-white truncate">ສະມາຊິກ</p>
+                            <p class="text-[9px] text-[#00f0ff] font-bold leading-none">ໂປຣໄຟລ໌</p>
+                        </div>
+                    </button>
+
+                    <!-- Admin Button -->
+                    <button onclick="openAdminGate()" title="ລະບົບແອັດມິນ" class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-purple-600/20 hover:bg-purple-600/35 border border-purple-500/50 text-xs sm:text-sm font-bold text-purple-200 transition relative">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-[#a855f7]"></i>
+                        <span class="hidden sm:inline">ແອັດມິນ</span>
+                        <span id="admin-badge-count" class="hidden px-1.5 py-0.2 text-[10px] font-extrabold rounded-full bg-rose-500 text-white">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-9">
+
+        <!-- ==================== SECTION 1: HERO & TRUST BAR ==================== -->
+        <section id="sec-home" class="space-y-6">
+            <div class="relative rounded-3xl overflow-hidden border border-cyan-500/30 bg-gradient-to-br from-[#0b1020] via-[#131936] to-[#23103a] p-6 sm:p-10 md:p-12 shadow-2xl">
+                <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#00f0ff]/15 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#a855f7]/20 blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-2xl space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-xs font-bold text-[#00f0ff]">
+                        <i data-lucide="zap" class="w-3.5 h-3.5 text-[#fbbf24]"></i>
+                        <span>PHUPHA GAME STORE • ລະບົບ Real-Time 24 ຊົ່ວໂມງ</span>
+                    </div>
+
+                    <h2 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight">
+                        ເຕີມເກມໄວທັນໃຈ & <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00f0ff] via-sky-300 to-[#a855f7]">ຊື້-ຂາຍໄອດີເກມ</span>
+                    </h2>
+
+                    <p class="text-xs sm:text-base text-slate-300 leading-relaxed">
+                        ບໍລິການເຕີມ Free Fire, ROV, PUBG Mobile, MLBB ແລະ Roblox ໃຊ້ແຕ່ UID ບໍ່ໃຊ້ລະຫັດຜ່ານ. ສະໝັກສະມາຊິກເພື່ອເກັບປະຫວັດ ແລະ ຮັບລະຫັດໄອດີເກມອັດຕະໂນມັດ!
+                    </p>
+
+                    <div class="pt-2 flex flex-wrap gap-2.5 sm:gap-3">
+                        <button onclick="navigateTo('topup')" class="neon-btn-cyan px-5 sm:px-6 py-3 rounded-2xl font-extrabold text-xs sm:text-sm text-slate-950 flex items-center gap-2">
+                            <i data-lucide="gem" class="w-4 h-4"></i> ເຕີມເກມເລີຍ
+                        </button>
+                        <button onclick="navigateTo('accounts')" class="px-5 sm:px-6 py-3 rounded-2xl font-extrabold text-xs sm:text-sm bg-slate-900/90 hover:bg-slate-800 text-white border border-slate-700 flex items-center gap-2 transition">
+                            <i data-lucide="shopping-bag" class="w-4 h-4 text-[#fbbf24]"></i> ເລືອກຊື້ໄອດີເກມ
+                        </button>
+                        <button id="hero-register-btn" onclick="openAuthModal('register')" class="px-5 sm:px-6 py-3 rounded-2xl font-extrabold text-xs sm:text-sm bg-purple-600/20 hover:bg-purple-600/30 text-purple-200 border border-purple-500/40 flex items-center gap-2 transition">
+                            <i data-lucide="user-plus" class="w-4 h-4 text-[#a855f7]"></i> ສະໝັກສະມາຊິກຟຣີ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust & Live Status Bar -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="glass-panel p-3.5 sm:p-4 rounded-2xl flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-[#00f0ff] flex items-center justify-center shrink-0">
+                        <i data-lucide="rocket" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-extrabold text-white">ເຕີມໄວ 1-3 ນາທີ</p>
+                        <p class="text-[11px] text-slate-400">ອັບເດດສະຖານະສົດ</p>
+                    </div>
+                </div>
+                <div class="glass-panel p-3.5 sm:p-4 rounded-2xl flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-[#fbbf24] flex items-center justify-center shrink-0">
+                        <i data-lucide="qr-code" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-extrabold text-white">OnePay & uMoney</p>
+                        <p class="text-[11px] text-slate-400">ສະແກນຈ່າຍ & ແນບສະລິບ</p>
+                    </div>
+                </div>
+                <div class="glass-panel p-3.5 sm:p-4 rounded-2xl flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-[#a855f7] flex items-center justify-center shrink-0">
+                        <i data-lucide="key-round" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-extrabold text-white">ຮັບລະຫັດໄອດີທັນທີ</p>
+                        <p class="text-[11px] text-slate-400">ໃນໜ້າໂປຣໄຟລ໌ສະມາຊິກ</p>
+                    </div>
+                </div>
+                <div onclick="openSupportModal()" class="glass-panel p-3.5 sm:p-4 rounded-2xl flex items-center gap-3 cursor-pointer hover:border-cyan-500/40 transition">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="headphones" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-extrabold text-white">ຕິດຕໍ່ແອັດມິນ 24/7</p>
+                        <p class="text-[11px] text-slate-400">Discord & TikTok</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 2: GAME TOP-UP ==================== -->
+        <section id="sec-topup" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#00f0ff] flex items-center gap-1.5">
+                        <i data-lucide="flame" class="w-3.5 h-3.5"></i> DIRECT UID TOP-UP
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white">ເຕີມເກມອອນໄລນ໌ (Top-Up)</h2>
+                </div>
+                <div class="relative w-full sm:w-64">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="search-topup-game" oninput="renderTopupGames()" placeholder="ຄົ້ນຫາເກມທີ່ຕ້ອງການເຕີມ..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white outline-none focus:border-[#00f0ff]">
+                </div>
+            </div>
+
+            <div id="games-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 3: GAME ID MARKETPLACE ==================== -->
+        <section id="sec-accounts" class="space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#a855f7] flex items-center gap-1.5">
+                        <i data-lucide="store" class="w-3.5 h-3.5"></i> VERIFIED ACCOUNTS
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white">ຊື້-ຂາຍໄອດີເກມ (Game ID Store)</h2>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                    <!-- Search Game IDs -->
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="search-game-ids" oninput="renderMarketplaceGrid()" placeholder="ຄົ້ນຫາໄອດີ, ເລເວວ..." class="w-full sm:w-52 pl-9 pr-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white outline-none focus:border-[#00f0ff]">
+                    </div>
+
+                    <!-- Category Filter Pills -->
+                    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+                        <button onclick="setAccountFilter('ALL')" data-filter="ALL" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#00f0ff] text-slate-950 whitespace-nowrap transition">
+                            ທັງໝົດ
+                        </button>
+                        <button onclick="setAccountFilter('Free Fire')" data-filter="Free Fire" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 whitespace-nowrap transition">
+                            Free Fire
+                        </button>
+                        <button onclick="setAccountFilter('ROV')" data-filter="ROV" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 whitespace-nowrap transition">
+                            ROV
+                        </button>
+                        <button onclick="setAccountFilter('Blox Fruits')" data-filter="Blox Fruits" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 whitespace-nowrap transition">
+                            Blox Fruits
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="game-ids-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Populated live from Firebase `game_ids` -->
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 4: ORDER TRACKING & HISTORY ==================== -->
+        <section id="sec-history" class="hidden space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white">ປະຫວັດການສັ່ງຊື້ & ຕິດຕາມສະຖານະ</h2>
+                    <p class="text-xs text-slate-400">ອັບເດດສະຖານະສົດຈາກຖານຂໍ້ມູນ Phupha Firebase Real-Time</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="search-order-uid" oninput="renderCustomerOrders()" placeholder="ຄົ້ນຫາດ້ວຍ UID ຫຼື ຊື່..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-[#00f0ff]">
+                </div>
+            </div>
+
+            <div id="customer-orders-container" class="space-y-3">
+                <!-- Populated live from Firebase `orders` -->
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 5: MEMBER PROFILE DASHBOARD ==================== -->
+        <section id="sec-profile" class="hidden space-y-6">
+            <div class="glass-panel rounded-3xl p-5 sm:p-8 border border-cyan-500/30 space-y-6">
+                <!-- Profile Header Card -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+                    <div class="flex items-center gap-4">
+                        <div id="prof-avatar" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-[#00f0ff] via-blue-600 to-[#a855f7] text-slate-950 font-gaming font-black text-2xl sm:text-3xl flex items-center justify-center shadow-lg shadow-cyan-500/25 shrink-0 uppercase">
+                            P
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h2 id="prof-username" class="text-lg sm:text-2xl font-extrabold text-white">ຊື່ສະມາຊິກ</h2>
+                                <span id="prof-rank-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-500/20 text-[#00f0ff] border border-cyan-500/40">
+                                    ສະມາຊິກທົ່ວໄປ
+                                </span>
+                            </div>
+                            <p id="prof-contact-info" class="text-xs text-slate-400">ເບີໂທ / ອີເມວ: -</p>
+                            <p id="prof-uid-tag" class="text-[11px] font-mono text-slate-500">Member ID: -</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="openEditProfileModal()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-white flex items-center gap-1.5 transition">
+                            <i data-lucide="user-cog" class="w-4 h-4 text-[#00f0ff]"></i> ແກ້ໄຂໂປຣໄຟລ໌
+                        </button>
+                        <button onclick="logoutMember()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-xs font-bold text-rose-300 flex items-center gap-1.5 transition">
+                            <i data-lucide="log-out" class="w-4 h-4"></i> ອອກຈາກລະບົບ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Member Stats -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+                        <p class="text-xs text-slate-400">ອໍເດີຂອງຂ້ອຍທັງໝົດ</p>
+                        <p id="prof-stat-orders" class="text-xl font-extrabold text-white mt-1">0 ລາຍການ</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-900/90 border border-emerald-500/30">
+                        <p class="text-xs text-emerald-300">ສຳເລັດ / ໄດ້ຮັບໄອດີ</p>
+                        <p id="prof-stat-completed" class="text-xl font-extrabold text-emerald-400 mt-1">0 ລາຍການ</p>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1 p-4 rounded-2xl bg-slate-900/90 border border-amber-500/30">
+                        <p class="text-xs text-amber-300">ຍອດໃຊ້ຈ່າຍສະສົມ</p>
+                        <p id="prof-stat-spent" class="text-xl font-extrabold text-[#fbbf24] mt-1">0 ກີບ</p>
+                    </div>
+                </div>
+
+                <!-- My Orders & Unlocked Game IDs -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+                            <i data-lucide="package-check" class="w-5 h-5 text-[#00f0ff]"></i>
+                            <span>ປະຫວັດການສັ່ງຊື້ & ໄອດີເກມທີ່ຊື້ແລ້ວຂອງຂ້ອຍ</span>
+                        </h3>
+                    </div>
+                    <div id="profile-my-orders" class="space-y-3">
+                        <!-- Filtered orders for current logged-in member -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 6: ADMIN DASHBOARD ==================== -->
+        <section id="sec-admin" class="hidden space-y-6">
+            <div class="glass-panel rounded-3xl p-4 sm:p-7 border border-purple-500/40 space-y-6">
+                <!-- Admin Top Header -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-purple-600/25 border border-purple-500/50 flex items-center justify-center text-[#a855f7]">
+                            <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-extrabold text-white">ລະບົບຈັດການແອັດມິນ Phupha</h2>
+                            <p class="text-xs text-emerald-400 flex items-center gap-1">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span> ເຊື່ອມຕໍ່ phupha-fdc24-default-rtdb ແລ້ວ
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="exportSingleHTML()" class="px-3.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-xs font-bold text-[#00f0ff] flex items-center gap-1.5">
+                            <i data-lucide="download" class="w-4 h-4"></i> Export HTML
+                        </button>
+                        <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-xs font-bold text-rose-300">
+                            ອອກຈາກແອັດມິນ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+                        <p class="text-xs text-slate-400">ອໍເດີທັງໝົດ</p>
+                        <p id="adm-stat-total" class="text-xl font-extrabold text-white mt-1">0</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-900/90 border border-amber-500/30">
+                        <p class="text-xs text-amber-300">ລໍຖ້າກວດສອບສະລິບ</p>
+                        <p id="adm-stat-pending" class="text-xl font-extrabold text-[#fbbf24] mt-1">0</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-900/90 border border-purple-500/30">
+                        <p class="text-xs text-purple-300">ສະມາຊິກທັງໝົດ</p>
+                        <p id="adm-stat-members" class="text-xl font-extrabold text-[#a855f7] mt-1">0</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-900/90 border border-cyan-500/30">
+                        <p class="text-xs text-cyan-300">ຍອດຂາຍລວມ (LAK)</p>
+                        <p id="adm-stat-revenue" class="text-lg sm:text-xl font-extrabold text-[#00f0ff] mt-1">0 ກີບ</p>
+                    </div>
+                </div>
+
+                <!-- Admin Navigation Tabs -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 border-b border-slate-800">
+                    <button onclick="switchAdminTab('orders')" data-admtab="orders" class="adm-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold bg-[#00f0ff] text-slate-950 whitespace-nowrap">
+                        1. ກວດສອບສະລິບ & ອໍເດີ
+                    </button>
+                    <button onclick="switchAdminTab('manage-ids')" data-admtab="manage-ids" class="adm-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-bold bg-slate-900 text-slate-300 hover:text-white whitespace-nowrap">
+                        2. ຈັດການໄອດີເກມ (Game IDs)
+                    </button>
+                    <button onclick="switchAdminTab('members')" data-admtab="members" class="adm-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-bold bg-slate-900 text-slate-300 hover:text-white whitespace-nowrap">
+                        3. ລາຍຊື່ສະມາຊິກ
+                    </button>
+                    <button onclick="switchAdminTab('settings')" data-admtab="settings" class="adm-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-bold bg-slate-900 text-slate-300 hover:text-white whitespace-nowrap">
+                        4. ຕັ້ງຄ່າ QR, ປະກາດ & Discord
+                    </button>
+                </div>
+
+                <!-- TAB 1: ORDERS & SLIP REVIEW -->
+                <div id="adm-panel-orders" class="space-y-3">
+                    <div id="admin-orders-container" class="space-y-3"></div>
+                </div>
+
+                <!-- TAB 2: MANAGE GAME IDS -->
+                <div id="adm-panel-manage-ids" class="hidden space-y-6">
+                    <form onsubmit="handleAdminAddGameId(event)" class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
+                        <h3 class="text-sm font-extrabold text-[#00f0ff] flex items-center gap-2">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i> ເພີ່ມໄອດີເກມໃໝ່ຂຶ້ນ Firebase
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <div>
+                                <label class="text-[11px] text-slate-400 block mb-1">ເລືອກເກມ</label>
+                                <select id="adm-id-game" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-[#00f0ff]">
+                                    <option value="Free Fire">Free Fire</option>
+                                    <option value="ROV">ROV</option>
+                                    <option value="Blox Fruits">Blox Fruits</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-slate-400 block mb-1">ຊື່ໄອດີ / ຫົວຂໍ້</label>
+                                <input type="text" id="adm-id-title" placeholder="ເຊັ່ນ: Free Fire Lv.30 ພ້ອມແຣ້ງ" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-[#00f0ff]">
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-slate-400 block mb-1">ເລເວວ / ແຣ້ງ (Badge)</label>
+                                <input type="text" id="adm-id-level" placeholder="ເຊັ່ນ: Lv.30 • Diamond" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-[#00f0ff]">
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-slate-400 block mb-1">ລາຄາ (ກີບ LAK)</label>
+                                <input type="number" id="adm-id-price" placeholder="50000" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-[#00f0ff]">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="text-[11px] text-slate-400 block mb-1">ລາຍລະອຽດໄອດີ (ສະກິນ, ປືນ, ການຜູກມັດ)</label>
+                                <input type="text" id="adm-id-details" placeholder="ປ່ຽນລະຫັດໄດ້ 100% ບໍ່ຕິດເບີ..." required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-[#00f0ff]">
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-amber-300 block mb-1">ຊື່ຜູ້ໃຊ້ລັບ (Account User)</label>
+                                <input type="text" id="adm-id-secret-user" placeholder="ເຊັ່ນ: phupha_ff30" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-amber-500/40 text-xs text-amber-200 outline-none focus:border-[#fbbf24]">
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-amber-300 block mb-1">ລະຫັດຜ່ານລັບ (Account Pass)</label>
+                                <input type="text" id="adm-id-secret-pass" placeholder="ເຊັ່ນ: Pass@1234" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-amber-500/40 text-xs text-amber-200 outline-none focus:border-[#fbbf24]">
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-slate-400 block mb-1">ຮູບພາບໄອດີ (ທາງເລືອກ)</label>
+                                <input type="file" id="adm-id-img-input" accept="image/*" class="w-full text-xs text-slate-300 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-cyan-500/20 file:text-cyan-300">
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" id="adm-add-id-btn" class="neon-btn-cyan px-6 py-2.5 rounded-xl text-xs font-extrabold text-slate-950 flex items-center gap-2">
+                                <i data-lucide="upload-cloud" class="w-4 h-4"></i> ບັນທຶກລົງ Firebase ທັນທີ
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="space-y-2.5">
+                        <h4 class="text-xs font-bold text-slate-300">ລາຍການໄອດີເກມທັງໝົດໃນລະບົບ:</h4>
+                        <div id="admin-gameids-list" class="space-y-2.5"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: MEMBERS LIST -->
+                <div id="adm-panel-members" class="hidden space-y-3">
+                    <h3 class="text-sm font-extrabold text-white">ສະມາຊິກທີ່ລົງທະບຽນໃນ Phupha Game Store</h3>
+                    <div id="admin-members-list" class="space-y-2.5"></div>
+                </div>
+
+                <!-- TAB 4: STORE SETTINGS -->
+                <div id="adm-panel-settings" class="hidden space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- OnePay QR Upload -->
+                        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
+                            <h4 class="text-sm font-extrabold text-[#00f0ff]">QR Code: OnePay / One Bank Kid</h4>
+                            <div class="w-40 h-40 mx-auto bg-white rounded-2xl p-2 flex items-center justify-center overflow-hidden">
+                                <img id="preview-onepay-qr" src="" alt="OnePay QR" class="w-full h-full object-contain hidden">
+                                <div id="placeholder-onepay-qr" class="text-center text-slate-800 text-[11px] font-bold p-2">ຍັງບໍ່ໄດ້ອັບໂຫຼດຮູບ QR OnePay</div>
+                            </div>
+                            <label class="block w-full text-center py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-xs font-bold text-[#00f0ff] cursor-pointer">
+                                ເລືອກຮູບ QR OnePay ໃໝ່
+                                <input type="file" accept="image/*" class="hidden" onchange="uploadStoreQr('onepayQr', this)">
+                            </label>
+                        </div>
+
+                        <!-- uMoney QR Upload -->
+                        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
+                            <h4 class="text-sm font-extrabold text-[#fbbf24]">QR Code: uMoney (ຢູມັນນີ)</h4>
+                            <div class="w-40 h-40 mx-auto bg-white rounded-2xl p-2 flex items-center justify-center overflow-hidden">
+                                <img id="preview-umoney-qr" src="" alt="uMoney QR" class="w-full h-full object-contain hidden">
+                                <div id="placeholder-umoney-qr" class="text-center text-slate-800 text-[11px] font-bold p-2">ຍັງບໍ່ໄດ້ອັບໂຫຼດຮູບ QR uMoney</div>
+                            </div>
+                            <label class="block w-full text-center py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs font-bold text-[#fbbf24] cursor-pointer">
+                                ເລືອກຮູບ QR uMoney ໃໝ່
+                                <input type="file" accept="image/*" class="hidden" onchange="uploadStoreQr('umoneyQr', this)">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
+                        <div>
+                            <label class="text-xs font-extrabold text-[#00f0ff] block mb-1">ຂໍ້ຄວາມປະກາດໜ້າເວັບ (Live Announcement)</label>
+                            <input type="text" id="setting-announcement" placeholder="ຍິນດີຕ້ອນຮັບສູ່ Phupha Game Store! ໃສ່ໂຄ້ດ PHUPHA56 ຮັບສ່ວນຫຼຸດ 5,000 ກີບ" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-[#00f0ff]">
+                        </div>
+                        <div>
+                            <label class="text-xs font-extrabold text-indigo-300 block mb-1">Discord Webhook URL</label>
+                            <input type="url" id="setting-discord-webhook" placeholder="https://discord.com/api/webhooks/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-indigo-400">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-xs font-bold text-slate-300 block mb-1">ເລກບັນຊີ / ເບີໂທຮັບເງິນ</label>
+                                <input type="text" id="setting-account-number" placeholder="020-9988-7766 (PHUPHA STORE)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-[#00f0ff]">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-300 block mb-1">ລະຫັດ PIN ແອັດມິນ (ຄ່າເລີ່ມຕົ້ນ: 5656)</label>
+                                <input type="text" id="setting-admin-pin" placeholder="5656" maxlength="8" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-amber-300 font-mono outline-none focus:border-[#fbbf24]">
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="saveStoreSettings()" class="neon-btn-cyan px-6 py-2.5 rounded-xl text-xs font-extrabold text-slate-950">
+                                ບັນທຶກການຕັ້ງຄ່າທັງໝົດ
+                            </button>
+                            <button onclick="exportSingleHTML()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-cyan-300 flex items-center gap-1.5">
+                                <i data-lucide="download" class="w-4 h-4"></i> ດາວໂຫຼດ index.html (GitHub)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FLOATING SUPPORT BUTTON ==================== -->
+    <button onclick="openSupportModal()" title="ຕິດຕໍ່ແອັດມິນ / ວິທີສັ່ງຊື້" class="fixed bottom-20 md:bottom-6 right-4 z-30 w-12 h-12 rounded-2xl bg-gradient-to-br from-[#00f0ff] to-[#a855f7] text-slate-950 shadow-xl shadow-cyan-500/30 flex items-center justify-center hover:scale-105 transition">
+        <i data-lucide="message-circle-question" class="w-6 h-6 stroke-[2.4]"></i>
+    </button>
+
+    <!-- ==================== MOBILE BOTTOM NAVIGATION (5 ITEMS) ==================== -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 glass-panel border-t border-slate-800 px-1 py-1.5 grid grid-cols-5">
+        <button onclick="navigateTo('home')" data-mnav="home" class="mnav-btn flex flex-col items-center p-1 text-[#00f0ff]">
+            <i data-lucide="home" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold mt-0.5">ໜ້າຫຼັກ</span>
+        </button>
+        <button onclick="navigateTo('topup')" data-mnav="topup" class="mnav-btn flex flex-col items-center p-1 text-slate-400">
+            <i data-lucide="gem" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold mt-0.5">ເຕີມເກມ</span>
+        </button>
+        <button onclick="navigateTo('accounts')" data-mnav="accounts" class="mnav-btn flex flex-col items-center p-1 text-slate-400">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold mt-0.5">ຊື້ໄອດີ</span>
+        </button>
+        <button onclick="navigateTo('history')" data-mnav="history" class="mnav-btn flex flex-col items-center p-1 text-slate-400">
+            <i data-lucide="receipt" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold mt-0.5">ປະຫວັດ</span>
+        </button>
+        <button onclick="handleMobileAccountNav()" data-mnav="profile" class="mnav-btn flex flex-col items-center p-1 text-slate-400">
+            <i data-lucide="user-circle" class="w-5 h-5"></i>
+            <span id="mnav-account-label" class="text-[10px] font-bold mt-0.5">ເຂົ້າລະບົບ</span>
+        </button>
+    </nav>
+
+    <!-- ==================== MODAL: MEMBER LOGIN & REGISTRATION ==================== -->
+    <div id="modal-auth" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 overflow-y-auto">
+        <div class="glass-panel w-full max-w-md rounded-3xl border border-cyan-500/40 overflow-hidden my-auto shadow-2xl">
+            <div class="p-4 sm:p-5 bg-gradient-to-r from-slate-900 via-indigo-950 to-purple-950 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-[#00f0ff]/20 text-[#00f0ff] flex items-center justify-center">
+                        <i data-lucide="user-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 id="auth-modal-title" class="text-base font-extrabold text-white">ເຂົ້າສູ່ລະບົບສະມາຊິກ</h3>
+                        <p class="text-[11px] text-cyan-300">Phupha Game Store Member</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-auth')" class="p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-rose-400">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-4">
+                <!-- Mode Switcher: Login vs Register -->
+                <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-950 border border-slate-800">
+                    <button type="button" onclick="switchAuthMode('login')" id="tab-auth-login" class="py-2 rounded-xl text-xs font-extrabold bg-[#00f0ff] text-slate-950 transition">
+                        ເຂົ້າສູ່ລະບົບ (Login)
+                    </button>
+                    <button type="button" onclick="switchAuthMode('register')" id="tab-auth-register" class="py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">
+                        ສະໝັກສະມາຊິກໃໝ່
+                    </button>
+                </div>
+
+                <!-- Method Switcher: Quick Phone/Username vs Email/Password -->
+                <div class="flex items-center gap-2 text-[11px]">
+                    <button type="button" onclick="switchAuthMethod('quick')" id="method-auth-quick" class="flex-1 py-2 px-2 rounded-xl border border-cyan-500/50 bg-cyan-500/15 text-[#00f0ff] font-bold">
+                        ⚡ ແບບດ່ວນ (ເບີໂທ / ຊື່ຜູ້ໃຊ້)
+                    </button>
+                    <button type="button" onclick="switchAuthMethod('email')" id="method-auth-email" class="flex-1 py-2 px-2 rounded-xl border border-slate-800 bg-slate-900 text-slate-400 font-bold">
+                        📧 ອີເມວ & ລະຫັດຜ່ານ
+                    </button>
+                </div>
+
+                <!-- FORM A: QUICK USERNAME / PHONE AUTH -->
+                <form id="form-auth-quick" onsubmit="handleQuickAuthSubmit(event)" class="space-y-3">
+                    <div>
+                        <label class="text-xs font-bold text-slate-300 block mb-1">ຊື່ຜູ້ໃຊ້ (Username)</label>
+                        <input type="text" id="quick-username" placeholder="ເຊັ່ນ: PhuphaGamer" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-[#00f0ff]">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-300 block mb-1">ເບີໂທລະສັບ / WhatsApp</label>
+                        <input type="tel" id="quick-phone" placeholder="020-xxxx-xxxx" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-[#00f0ff]">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-300 block mb-1">ລະຫັດ PIN 4 ໂຕເລກ (ສຳລັບເຂົ້າລະບົບຄັ້ງຕໍ່ໄປ)</label>
+                        <input type="password" id="quick-pin" inputmode="numeric" maxlength="6" placeholder="ຕັ້ງລະຫັດ 4-6 ໂຕເລກ" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white font-mono outline-none focus:border-[#00f0ff]">
+                    </div>
+                    <button type="submit" id="quick-auth-btn" class="w-full neon-btn-cyan py-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-950">
+                        ເຂົ້າສູ່ລະບົບທັນທີ
+                    </button>
+                </form>
+
+                <!-- FORM B: EMAIL & PASSWORD AUTH (FIREBASE AUTH) -->
+                <form id="form-auth-email" onsubmit="handleEmailAuthSubmit(event)" class="hidden space-y-3">
+                    <div id="email-register-extra" class="hidden space-y-3">
+                        <div>
+                            <label class="text-xs font-bold text-slate-300 block mb-1">ຊື່ສະແດງໃນເວັບ (Username)</label>
+                            <input type="text" id="email-username" placeholder="ປ້ອນຊື່ຫຼິ້ນຂອງເຈົ້າ..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-[#00f0ff]">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-300 block mb-1">ເບີໂທ / Discord ຕິດຕໍ່</label>
+                            <input type="text" id="email-phone" placeholder="020-xxxx-xxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-[#00f0ff]">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-300 block mb-1">ອີເມວ (Email)</label>
+                        <input type="email" id="auth-email-input" placeholder="example@gmail.com" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-[#00f0ff]">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-300 block mb-1">ລະຫັດຜ່ານ (Password ຢ່າງໜ້ອຍ 6 ໂຕ)</label>
+                        <input type="password" id="auth-pass-input" minlength="6" placeholder="••••••" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-[#00f0ff]">
+                    </div>
+                    <button type="submit" id="email-auth-btn" class="w-full neon-btn-cyan py-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-950">
+                        ເຂົ້າສູ່ລະບົບດ້ວຍ Email
+                    </button>
+                </form>
+
+                <!-- Admin Shortcut -->
+                <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                    <span>ເປັນເຈົ້າຂອງຮ້ານບໍ?</span>
+                    <button type="button" onclick="closeModal('modal-auth'); openAdminGate();" class="text-[#a855f7] font-bold hover:underline">
+                        ເຂົ້າສູ່ລະບົບແອັດມິນ →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: EDIT PROFILE ==================== -->
+    <div id="modal-edit-profile" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+        <div class="glass-panel w-full max-w-sm rounded-3xl border border-cyan-500/40 p-5 space-y-4">
+            <h3 class="text-base font-extrabold text-white">ແກ້ໄຂຂໍ້ມູນໂປຣໄຟລ໌</h3>
+            <form onsubmit="saveMemberProfileEdit(event)" class="space-y-3">
+                <div>
+                    <label class="text-xs text-slate-400 block mb-1">ຊື່ສະແດງ (Username)</label>
+                    <input type="text" id="edit-prof-name" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-[#00f0ff]">
+                </div>
+                <div>
+                    <label class="text-xs text-slate-400 block mb-1">ເບີໂທ / Discord</label>
+                    <input type="text" id="edit-prof-phone" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-[#00f0ff]">
+                </div>
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="closeModal('modal-edit-profile')" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">ຍົກເລີກ</button>
+                    <button type="submit" class="flex-1 neon-btn-cyan py-2.5 rounded-xl text-xs font-extrabold text-slate-950">ບັນທຶກ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: TOP-UP CHECKOUT ==================== -->
+    <div id="modal-topup" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 overflow-y-auto">
+        <div class="glass-panel w-full max-w-lg rounded-3xl border border-cyan-500/40 overflow-hidden my-auto shadow-2xl">
+            <div class="p-4 sm:p-5 bg-gradient-to-r from-slate-900 to-indigo-950 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div id="tu-game-icon" class="w-11 h-11 rounded-xl bg-cyan-500/15 flex items-center justify-center text-2xl">💎</div>
+                    <div>
+                        <h3 id="tu-game-name" class="text-base font-extrabold text-white">ເຕີມເກມ</h3>
+                        <p id="tu-game-sub" class="text-[11px] text-[#00f0ff]">ລະບົບອັດຕະໂນມັດ ໃຊ້ແຕ່ UID</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-topup')" class="p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-rose-400">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+                <!-- 1. Player UID -->
+                <div class="space-y-1.5">
+                    <label class="text-xs font-extrabold text-white flex items-center gap-1.5">
+                        <span class="w-5 h-5 rounded-full bg-[#00f0ff] text-slate-950 text-[11px] flex items-center justify-center font-black">1</span>
+                        ປ້ອນ UID / ID ຜູ້ຫຼິ້ນໃນເກມ
+                    </label>
+                    <input type="text" id="tu-player-uid" placeholder="ປ້ອນຕົວເລກ UID ຂອງເຈົ້າ..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-[#00f0ff] text-sm font-bold text-white outline-none">
+                </div>
+
+                <!-- 2. Select Package -->
+                <div class="space-y-2">
+                    <label class="text-xs font-extrabold text-white flex items-center gap-1.5">
+                        <span class="w-5 h-5 rounded-full bg-[#00f0ff] text-slate-950 text-[11px] flex items-center justify-center font-black">2</span>
+                        ເລືອກແພັກເກັດ (ກີບ LAK)
+                    </label>
+                    <div id="tu-packages-list" class="grid grid-cols-2 gap-2"></div>
+                </div>
+
+                <!-- Promo Code -->
+                <div class="flex gap-2">
+                    <input type="text" id="tu-promo-input" placeholder="ໂຄ້ດສ່ວນຫຼຸດ (ລອງ: PHUPHA56)" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white uppercase outline-none focus:border-[#fbbf24]">
+                    <button type="button" onclick="applyTopupPromo()" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-xs font-extrabold text-[#fbbf24]">
+                        ໃຊ້ໂຄ້ດ
+                    </button>
+                </div>
+
+                <!-- 3. Payment Method & Dynamic QR -->
+                <div class="space-y-2.5 pt-2 border-t border-slate-800">
+                    <label class="text-xs font-extrabold text-white flex items-center gap-1.5">
+                        <span class="w-5 h-5 rounded-full bg-[#00f0ff] text-slate-950 text-[11px] flex items-center justify-center font-black">3</span>
+                        ຊຳລະເງິນ & ອັບໂຫຼດສະລິບ
+                    </label>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="setTopupPayment('OnePay / One Bank Kid')" id="tu-pay-onepay" class="p-2.5 rounded-xl border border-[#00f0ff] bg-cyan-500/15 text-left">
+                            <p class="text-xs font-extrabold text-[#00f0ff]">OnePay / One Bank Kid</p>
+                            <p class="text-[10px] text-slate-300">ສະແກນ QR ໂອນເງິນ</p>
+                        </button>
+                        <button type="button" onclick="setTopupPayment('uMoney')" id="tu-pay-umoney" class="p-2.5 rounded-xl border border-slate-700 bg-slate-900 text-left">
+                            <p class="text-xs font-extrabold text-[#fbbf24]">uMoney (ຢູມັນນີ)</p>
+                            <p class="text-[10px] text-slate-400">ໂອນຜ່ານ uMoney</p>
+                        </button>
+                    </div>
+
+                    <div class="p-3 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col sm:flex-row items-center gap-3.5">
+                        <div id="tu-qr-box" class="w-28 h-28 bg-white rounded-xl p-1.5 shrink-0 flex items-center justify-center overflow-hidden"></div>
+                        <div class="text-center sm:text-left space-y-1">
+                            <span id="tu-pay-badge" class="px-2 py-0.5 rounded bg-cyan-500/20 text-[#00f0ff] text-[10px] font-bold">OnePay / One Bank Kid</span>
+                            <p id="tu-acc-info" class="text-xs font-bold text-white">020-9988-7766 (PHUPHA STORE)</p>
+                            <p class="text-xs text-emerald-400 font-extrabold">ຍອດໂອນສຸດທິ: <span id="tu-total-lak">0 ກີບ</span></p>
+                            <p id="tu-discount-note" class="hidden text-[10px] text-[#fbbf24]">ຫຼຸດແລ້ວ 5,000 ກີບ (PHUPHA56)</p>
+                        </div>
+                    </div>
+
+                    <input type="text" id="tu-customer-contact" placeholder="ຊື່ຫຼິ້ນ ຫຼື Discord / ເບີໂທ (ເພື່ອຕິດຕໍ່ກັບ)" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white outline-none focus:border-[#00f0ff]">
+
+                    <label class="flex items-center justify-center gap-2 w-full p-3 rounded-xl border border-dashed border-[#00f0ff]/60 bg-cyan-500/5 hover:bg-cyan-500/10 cursor-pointer transition">
+                        <i data-lucide="image-plus" class="w-5 h-5 text-[#00f0ff]"></i>
+                        <span id="tu-slip-filename" class="text-xs font-bold text-cyan-200">ກົດເພື່ອເລືອກຮູບສະລິບໂອນເງິນ (ບັງຄັບ)</span>
+                        <input type="file" id="tu-slip-file" accept="image/*" class="hidden" onchange="processSlipImage(this, 'tu-slip-filename', 'topup')">
+                    </label>
+                </div>
+
+                <button onclick="submitTopupToFirebase()" id="tu-submit-btn" class="w-full neon-btn-cyan py-3.5 rounded-xl font-extrabold text-sm text-slate-950 flex items-center justify-center gap-2">
+                    <i data-lucide="send" class="w-4 h-4"></i> ຢືນຢັນການເຕີມເກມ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: BUY GAME ID ==================== -->
+    <div id="modal-buy-id" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 overflow-y-auto">
+        <div class="glass-panel w-full max-w-lg rounded-3xl border border-purple-500/40 overflow-hidden my-auto shadow-2xl">
+            <div class="p-4 sm:p-5 bg-gradient-to-r from-slate-900 to-purple-950 border-b border-slate-800 flex items-center justify-between">
+                <h3 id="bid-title" class="text-base font-extrabold text-white">ຊື້ໄອດີເກມ</h3>
+                <button onclick="closeModal('modal-buy-id')" class="p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-rose-400">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+                <div id="bid-info-card" class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2"></div>
+
+                <div class="p-3 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col sm:flex-row items-center gap-3.5">
+                    <div id="bid-qr-box" class="w-28 h-28 bg-white rounded-xl p-1.5 shrink-0 flex items-center justify-center overflow-hidden"></div>
+                    <div class="text-center sm:text-left space-y-1">
+                        <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-bold">OnePay / One Bank Kid</span>
+                        <p id="bid-acc-info" class="text-xs font-bold text-white">020-9988-7766 (PHUPHA STORE)</p>
+                        <p class="text-xs text-amber-400 font-extrabold">ຍອດຊຳລະ: <span id="bid-price-lak">0 ກີບ</span></p>
+                        <p class="text-[10px] text-emerald-300">ລະຫັດໄອດີຈະສົ່ງເຂົ້າໜ້າໂປຣໄຟລ໌ທັນທີຫຼັງອະນຸມັດ</p>
+                    </div>
+                </div>
+
+                <input type="text" id="bid-customer-contact" placeholder="ປ້ອນຊື່ Discord ຫຼື ເບີໂທ/WhatsApp ເພື່ອຮັບລະຫັດໄອດີ..." required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-purple-400">
+
+                <label class="flex items-center justify-center gap-2 w-full p-3 rounded-xl border border-dashed border-purple-500/60 bg-purple-500/5 hover:bg-purple-500/10 cursor-pointer transition">
+                    <i data-lucide="upload-cloud" class="w-5 h-5 text-[#a855f7]"></i>
+                    <span id="bid-slip-filename" class="text-xs font-bold text-purple-200">ອັບໂຫຼດສະລິບໂອນເງິນເພື່ອຊື້ໄອດີ</span>
+                    <input type="file" id="bid-slip-file" accept="image/*" class="hidden" onchange="processSlipImage(this, 'bid-slip-filename', 'buyid')">
+                </label>
+
+                <button onclick="submitGameIdOrderToFirebase()" id="bid-submit-btn" class="w-full py-3.5 rounded-xl font-extrabold text-sm bg-gradient-to-r from-[#a855f7] to-[#00f0ff] text-slate-950 shadow-lg flex items-center justify-center gap-2">
+                    <i data-lucide="shopping-cart" class="w-4 h-4"></i> ຢືນຢັນການສັ່ງຊື້ໄອດີນີ້
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: SUPPORT & HOW TO BUY ==================== -->
+    <div id="modal-support" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="glass-panel w-full max-w-md rounded-3xl border border-cyan-500/40 p-5 space-y-4 my-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                    <i data-lucide="headphones" class="w-5 h-5 text-[#00f0ff]"></i> ຕິດຕໍ່ແອັດມິນ & ວິທີການສັ່ງຊື້
+                </h3>
+                <button onclick="closeModal('modal-support')" class="p-1.5 rounded-xl bg-slate-800 text-slate-300">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="space-y-2.5 text-xs text-slate-300">
+                <div class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1">
+                    <p class="font-extrabold text-[#00f0ff]">📌 ຂັ້ນຕອນການສັ່ງຊື້ງ່າຍໆ:</p>
+                    <p>1. ເຂົ້າສູ່ລະບົບ ຫຼື ສະໝັກສະມາຊິກ (ເພື່ອເກັບປະຫວັດ & ຮັບລະຫັດໄອດີ).</p>
+                    <p>2. ເລືອກເກມທີ່ຕ້ອງການເຕີມ ຫຼື ເລືອກໄອດີເກມທີ່ພ້ອມຂາຍ.</p>
+                    <p>3. ສະແກນ QR ໂອນເງິນຜ່ານ OnePay / uMoney ແລ້ວແນບຮູບສະລິບ.</p>
+                    <p>4. ລໍຖ້າ 1-3 ນາທີ ແອັດມິນອະນຸມັດແລ້ວເຂົ້າເບິ່ງໃນໜ້າ <strong>ໂປຣໄຟລ໌</strong> ໄດ້ເລີຍ!</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <a href="https://www.tiktok.com" target="_blank" rel="noopener" class="p-3 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-pink-500/40 flex flex-col items-center text-center gap-1 transition">
+                        <span class="text-lg">🎵</span>
+                        <span class="font-extrabold text-white">TikTok ທາງການ</span>
+                        <span class="text-[10px] text-pink-300">@ຜູ້ຜາຫ້າຫົກ</span>
+                    </a>
+                    <a href="https://discord.com" target="_blank" rel="noopener" class="p-3 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-indigo-500/40 flex flex-col items-center text-center gap-1 transition">
+                        <span class="text-lg">💬</span>
+                        <span class="font-extrabold text-white">Discord ຮ້ານ</span>
+                        <span class="text-[10px] text-indigo-300">Phupha Community</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: ADMIN PIN GATE ==================== -->
+    <div id="modal-admin-pin" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+        <div class="glass-panel w-full max-w-sm rounded-3xl border border-purple-500/50 p-6 space-y-4 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-purple-600/20 border border-purple-500/40 text-[#a855f7] mx-auto flex items-center justify-center">
+                <i data-lucide="lock" class="w-7 h-7"></i>
+            </div>
+            <div>
+                <h3 class="text-lg font-extrabold text-white">ເຂົ້າສູ່ລະບົບແອັດມິນ Phupha</h3>
+                <p class="text-xs text-slate-400 mt-1">ປ້ອນລະຫັດ PIN ເພື່ອຈັດການຮ້ານ (PIN ເລີ່ມຕົ້ນ: <span class="text-amber-300 font-mono">5656</span> ຫຼື <span class="text-amber-300 font-mono">1234</span>)</p>
+            </div>
+            <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+                <input type="password" id="admin-pin-input" inputmode="numeric" placeholder="••••" required class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-center text-lg font-mono tracking-widest text-white outline-none focus:border-[#a855f7]">
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeModal('modal-admin-pin')" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">ຍົກເລີກ</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#a855f7] text-xs font-extrabold text-white">ເຂົ້າສູ່ລະບົບ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: FULLSCREEN SLIP VIEWER ==================== -->
+    <div id="modal-slip-viewer" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4" onclick="closeModal('modal-slip-viewer')">
+        <div class="max-w-md w-full space-y-3 text-center" onclick="event.stopPropagation()">
+            <img id="fullscreen-slip-img" src="" alt="Payment Slip" class="w-full max-h-[75vh] object-contain rounded-2xl border border-slate-700 bg-slate-950 mx-auto">
+            <button onclick="closeModal('modal-slip-viewer')" class="px-6 py-2.5 rounded-xl bg-slate-800 text-xs font-bold text-white">ປິດຮູບສະລິບ</button>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div id="toast-box" class="fixed top-20 right-3 z-50 space-y-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- ==================== FIREBASE V10 COMPAT & FULL APP SCRIPT ==================== -->
+    <script>
+        // 1. Exact User Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBbvRBH4NbnguojXr4RgoMUHAvwvKbg9-Q",
+            authDomain: "phupha-fdc24.firebaseapp.com",
+            databaseURL: "https://phupha-fdc24-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "phupha-fdc24",
+            storageBucket: "phupha-fdc24.firebasestorage.app",
+            messagingSenderId: "46457891160",
+            appId: "1:46457891160:web:9f04087bb1e1852a191d2d",
+            measurementId: "G-KLWT0VLLWG"
+        };
+
+        // Initialize Firebase Compat
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        const auth = firebase.auth();
+
+        const ordersRef = db.ref('orders');
+        const gameIdsRef = db.ref('game_ids');
+        const settingsRef = db.ref('settings');
+        const usersRef = db.ref('users');
+
+        // Static Top-up Games Catalog (LAK)
+        const TOPUP_GAMES = [
+            {
+                id: 'ff',
+                name: 'Free Fire',
+                sub: 'ເຕີມເພັດ UID ທັນທີ',
+                badge: 'ຍອດນິຍົມ 🔥',
+                icon: '💎',
+                packages: [
+                    { id: 'ff1', name: '100 ເພັດ + ໂບນັດ', price: 15000 },
+                    { id: 'ff2', name: '210 ເພັດ + ໂບນັດ', price: 30000 },
+                    { id: 'ff3', name: '530 ເພັດ + ໂບນັດ', price: 75000 },
+                    { id: 'ff4', name: '1,080 ເພັດ + ໂບນັດ', price: 150000 },
+                    { id: 'ff5', name: 'ບັດລາຍອາທິດ (Weekly)', price: 35000 },
+                    { id: 'ff6', name: 'ບັດລາຍເດືອນ (Monthly)', price: 145000 }
+                ]
+            },
+            {
+                id: 'rov',
+                name: 'ROV (Arena of Valor)',
+                sub: 'ເຕີມຄູປອງ OpenID',
+                badge: 'ເຂົ້າໄວ ⚡',
+                icon: '⚔️',
+                packages: [
+                    { id: 'rov1', name: '60 ຄູປອງ', price: 15000 },
+                    { id: 'rov2', name: '150 ຄູປອງ', price: 35000 },
+                    { id: 'rov3', name: '370 ຄູປອງ', price: 75000 },
+                    { id: 'rov4', name: '750 ຄູປອງ', price: 150000 }
+                ]
+            },
+            {
+                id: 'pubg',
+                name: 'PUBG Mobile',
+                sub: 'ເຕີມ UC ທົ່ວໂລກ',
+                badge: 'ລາຄາຖືກ',
+                icon: '🪂',
+                packages: [
+                    { id: 'pubg1', name: '60 UC', price: 18000 },
+                    { id: 'pubg2', name: '325 UC', price: 85000 },
+                    { id: 'pubg3', name: '660 UC', price: 165000 },
+                    { id: 'pubg4', name: '1,800 UC', price: 420000 }
+                ]
+            },
+            {
+                id: 'mlbb',
+                name: 'Mobile Legends',
+                sub: 'ເຕີມເພັດ MLBB',
+                badge: 'ໂບນັດ x2',
+                icon: '🛡️',
+                packages: [
+                    { id: 'ml1', name: '86 ເພັດ', price: 22000 },
+                    { id: 'ml2', name: '172 ເພັດ', price: 44000 },
+                    { id: 'ml3', name: '344 ເພັດ', price: 85000 },
+                    { id: 'ml4', name: '706 ເພັດ', price: 170000 }
+                ]
+            },
+            {
+                id: 'roblox',
+                name: 'Roblox / Blox Fruits',
+                sub: 'ເຕີມ Robux VIP',
+                badge: 'ໃໝ່ ✨',
+                icon: '🧱',
+                packages: [
+                    { id: 'rb1', name: '80 Robux', price: 20000 },
+                    { id: 'rb2', name: '400 Robux', price: 85000 },
+                    { id: 'rb3', name: '800 Robux', price: 165000 },
+                    { id: 'rb4', name: '1,700 Robux', price: 340000 }
+                ]
+            }
+        ];
+
+        // Global Live State
+        let liveOrders = [];
+        let liveGameIds = [];
+        let liveUsers = [];
+        let storeSettings = {
+            onepayQr: '',
+            umoneyQr: '',
+            discordWebhook: '',
+            accountNumber: '020-9988-7766 (PHUPHA STORE)',
+            adminPin: '5656',
+            announcement: 'ຍິນດີຕ້ອນຮັບສູ່ Phupha Game Store! ໃສ່ໂຄ້ດ PHUPHA56 ຮັບສ່ວນຫຼຸດທັນທີ 5,000 ກີບ 🔥'
+        };
+
+        let currentMember = JSON.parse(localStorage.getItem('phupha_member_user') || 'null');
+        let authMode = 'login'; // 'login' | 'register'
+        let authMethod = 'quick'; // 'quick' | 'email'
+
+        let activeGame = null;
+        let activePackage = null;
+        let topupDiscount = 0;
+        let activePaymentMethod = 'OnePay / One Bank Kid';
+        let compressedTopupSlipBase64 = '';
+        let compressedBuyIdSlipBase64 = '';
+        let activeBuyGameId = null;
+        let currentCategoryFilter = 'ALL';
+        let isAdminAuthenticated = sessionStorage.getItem('phupha_admin_auth') === 'true';
+        let hasCheckedSeed = false;
+
+        const FALLBACK_QR_SVG = `
+            <svg viewBox="0 0 100 100" class="w-full h-full text-slate-950">
+                <rect x="6" y="6" width="24" height="24" fill="none" stroke="currentColor" stroke-width="6"/>
+                <rect x="13" y="13" width="10" height="10" fill="currentColor"/>
+                <rect x="70" y="6" width="24" height="24" fill="none" stroke="currentColor" stroke-width="6"/>
+                <rect x="77" y="13" width="10" height="10" fill="currentColor"/>
+                <rect x="6" y="70" width="24" height="24" fill="none" stroke="currentColor" stroke-width="6"/>
+                <rect x="13" y="77" width="10" height="10" fill="currentColor"/>
+                <path d="M40 10h10v10H40zm15 15h10v15H55zM38 40h24v20H38zm-28 5h15v10H10zm65 5h20v15H75zM42 70h15v25H42zm25 10h25v15H67z" fill="currentColor"/>
+            </svg>
+        `;
+
+        const formatLAK = (val) => Number(val || 0).toLocaleString('en-US') + ' ກີບ';
+
+        // --- REAL-TIME FIREBASE LISTENERS ---
+        db.ref('.info/connected').on('value', (snap) => {
+            const dot = document.getElementById('db-status-dot');
+            const text = document.getElementById('db-status-text');
+            if (snap.val() === true) {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
+                text.textContent = 'Connected to phupha-fdc24 (Live)';
+                text.className = 'text-[10px] sm:text-[11px] text-emerald-400 font-semibold';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+                text.textContent = 'ກຳລັງເຊື່ອມຕໍ່ phupha-fdc24...';
+            }
+        });
+
+        settingsRef.on('value', (snapshot) => {
+            if (snapshot.exists()) {
+                storeSettings = { ...storeSettings, ...snapshot.val() };
+            }
+            syncSettingsToUI();
+        });
+
+        usersRef.on('value', (snapshot) => {
+            if (snapshot.exists()) {
+                const raw = snapshot.val();
+                liveUsers = Object.keys(raw).map(key => ({
+                    uid: key,
+                    ...raw[key]
+                }));
+                // Sync currentMember with latest DB record if logged in
+                if (currentMember) {
+                    const updated = liveUsers.find(u => u.uid === currentMember.uid);
+                    if (updated) {
+                        currentMember = updated;
+                        localStorage.setItem('phupha_member_user', JSON.stringify(currentMember));
+                        updateMemberAuthUI();
+                    }
+                }
+            } else {
+                liveUsers = [];
+            }
+            document.getElementById('adm-stat-members').textContent = liveUsers.length;
+            renderAdminMembers();
+        });
+
+        gameIdsRef.on('value', async (snapshot) => {
+            if (snapshot.exists()) {
+                const raw = snapshot.val();
+                liveGameIds = Object.keys(raw).map(key => ({
+                    firebaseKey: key,
+                    ...raw[key]
+                })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+            } else {
+                liveGameIds = [];
+                if (!hasCheckedSeed) {
+                    hasCheckedSeed = true;
+                    await seedInitialGameIds();
+                }
+            }
+            renderMarketplaceGrid();
+            renderAdminGameIds();
+        });
+
+        ordersRef.on('value', (snapshot) => {
+            if (snapshot.exists()) {
+                const raw = snapshot.val();
+                liveOrders = Object.keys(raw).map(key => ({
+                    firebaseKey: key,
+                    ...raw[key]
+                })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+            } else {
+                liveOrders = [];
+            }
+            updateOrderBadgesAndStats();
+            renderCustomerOrders();
+            renderAdminOrders();
+            renderMemberProfile();
+        });
+
+        // Firebase Auth State Observer
+        auth.onAuthStateChanged(async (firebaseUser) => {
+            if (firebaseUser) {
+                const snap = await usersRef.child(firebaseUser.uid).once('value');
+                if (snap.exists()) {
+                    currentMember = { uid: firebaseUser.uid, ...snap.val() };
+                    localStorage.setItem('phupha_member_user', JSON.stringify(currentMember));
+                    updateMemberAuthUI();
+                }
+            }
+        });
+
+        async function seedInitialGameIds() {
+            const samples = [
+                {
+                    id: 'FF-LV30',
+                    game: 'Free Fire',
+                    title: 'ໄອດີ Free Fire Lv.30 ພ້ອມລົງແຣ້ງ + ສະກິນປືນ',
+                    level: 'Lv.30 • ພ້ອມແຣ້ງ',
+                    price: 65000,
+                    details: 'ເລເວວ 30 ປົດລັອກໂໝດຈັດອັນດັບແລ້ວ, ມີຊຸດແຟຊັ່ນຫຼາຍຊຸດ, ປ່ຽນລະຫັດໄດ້ 100%',
+                    accountUser: 'phupha_ff30',
+                    accountPass: 'Phupha@3030',
+                    status: 'available',
+                    timestamp: Date.now() - 1000
+                },
+                {
+                    id: 'FF-LV20',
+                    game: 'Free Fire',
+                    title: 'ໄອດີ Free Fire Lv.20 ລາຄາປະຢັດ ສະອາດ',
+                    level: 'Lv.20 • ສະອາດ',
+                    price: 35000,
+                    details: 'ເລເວວ 20 ໄອດີສະອາດບໍ່ເຄີຍໃຊ້ໂປຣ ປ່ຽນອີເມວໄດ້ທັນທີ',
+                    accountUser: 'phupha_ff20',
+                    accountPass: 'Phupha@2020',
+                    status: 'available',
+                    timestamp: Date.now() - 2000
+                },
+                {
+                    id: 'ROV-VIP',
+                    game: 'ROV',
+                    title: 'ໄອດີ ROV ຮີໂຣ້ 75 ຕົວ ສະກິນ 90+ ແຣ້ງ Conqueror',
+                    level: 'Conqueror • 90 Skins',
+                    price: 250000,
+                    details: 'ມີສະກິນ Ultimate 2 ສະກິນ, ຮູນຄົບ 90 ທຸກສາຍ, ປ່ຽນເບີ-ເມວໄດ້',
+                    accountUser: 'phupha_rov_vip',
+                    accountPass: 'RovVip@99',
+                    status: 'available',
+                    timestamp: Date.now() - 3000
+                },
+                {
+                    id: 'BF-MAX',
+                    game: 'Blox Fruits',
+                    title: 'ໄອດີ Blox Fruits Lv.2550 (Max) ໝັດ Godhuman',
+                    level: 'Lv.MAX • CDK + Godhuman',
+                    price: 90000,
+                    details: 'ເລເວວຕັນ, ດາບຄູ່ CDK, ໝັດ Godhuman, ຜົນມັງກອນໃນກະເປົາ',
+                    accountUser: 'PhuphaBlox99',
+                    accountPass: 'BloxMax@88',
+                    status: 'available',
+                    timestamp: Date.now() - 4000
+                }
+            ];
+            for (const item of samples) {
+                await gameIdsRef.push(item);
+            }
+        }
+
+        // --- MEMBER AUTHENTICATION LOGIC ---
+        function updateMemberAuthUI() {
+            const loginBtn = document.getElementById('header-login-btn');
+            const profBtn = document.getElementById('header-profile-btn');
+            const heroRegBtn = document.getElementById('hero-register-btn');
+            const mnavLabel = document.getElementById('mnav-account-label');
+
+            if (currentMember) {
+                loginBtn.classList.add('hidden');
+                profBtn.classList.remove('hidden');
+                profBtn.classList.add('flex');
+                if (heroRegBtn) heroRegBtn.classList.add('hidden');
+
+                const initial = (currentMember.username || 'P').charAt(0).toUpperCase();
+                document.getElementById('header-avatar').textContent = initial;
+                document.getElementById('header-username').textContent = currentMember.username || 'ສະມາຊິກ';
+                mnavLabel.textContent = 'ໂປຣໄຟລ໌';
+                renderMemberProfile();
+            } else {
+                loginBtn.classList.remove('hidden');
+                profBtn.classList.add('hidden');
+                profBtn.classList.remove('flex');
+                if (heroRegBtn) heroRegBtn.classList.remove('hidden');
+                mnavLabel.textContent = 'ເຂົ້າລະບົບ';
+            }
+        }
+
+        function openAuthModal(mode = 'login') {
+            switchAuthMode(mode);
+            openModal('modal-auth');
+        }
+
+        function switchAuthMode(mode) {
+            authMode = mode;
+            const tabLogin = document.getElementById('tab-auth-login');
+            const tabReg = document.getElementById('tab-auth-register');
+            const title = document.getElementById('auth-modal-title');
+            const quickBtn = document.getElementById('quick-auth-btn');
+            const emailBtn = document.getElementById('email-auth-btn');
+            const emailExtra = document.getElementById('email-register-extra');
+
+            if (mode === 'login') {
+                tabLogin.className = 'py-2 rounded-xl text-xs font-extrabold bg-[#00f0ff] text-slate-950 transition';
+                tabReg.className = 'py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition';
+                title.textContent = 'ເຂົ້າສູ່ລະບົບສະມາຊິກ';
+                quickBtn.textContent = 'ເຂົ້າສູ່ລະບົບທັນທີ';
+                emailBtn.textContent = 'ເຂົ້າສູ່ລະບົບດ້ວຍ Email';
+                emailExtra.classList.add('hidden');
+            } else {
+                tabReg.className = 'py-2 rounded-xl text-xs font-extrabold bg-[#00f0ff] text-slate-950 transition';
+                tabLogin.className = 'py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition';
+                title.textContent = 'ສະໝັກສະມາຊິກໃໝ່ Phupha';
+                quickBtn.textContent = 'ສະໝັກສະມາຊິກ & ເຂົ້າລະບົບ';
+                emailBtn.textContent = 'ສະໝັກສະມາຊິກດ້ວຍ Email';
+                emailExtra.classList.remove('hidden');
+            }
+        }
+
+        function switchAuthMethod(method) {
+            authMethod = method;
+            const btnQuick = document.getElementById('method-auth-quick');
+            const btnEmail = document.getElementById('method-auth-email');
+            const formQuick = document.getElementById('form-auth-quick');
+            const formEmail = document.getElementById('form-auth-email');
+
+            if (method === 'quick') {
+                btnQuick.className = 'flex-1 py-2 px-2 rounded-xl border border-cyan-500/50 bg-cyan-500/15 text-[#00f0ff] font-bold';
+                btnEmail.className = 'flex-1 py-2 px-2 rounded-xl border border-slate-800 bg-slate-900 text-slate-400 font-bold';
+                formQuick.classList.remove('hidden');
+                formEmail.classList.add('hidden');
+            } else {
+                btnEmail.className = 'flex-1 py-2 px-2 rounded-xl border border-cyan-500/50 bg-cyan-500/15 text-[#00f0ff] font-bold';
+                btnQuick.className = 'flex-1 py-2 px-2 rounded-xl border border-slate-800 bg-slate-900 text-slate-400 font-bold';
+                formEmail.classList.remove('hidden');
+                formQuick.classList.add('hidden');
+            }
+        }
+
+        // Quick Phone/Username Auth (Stored in Firebase RTDB `users/` + LocalStorage)
+        async function handleQuickAuthSubmit(e) {
+            e.preventDefault();
+            const username = document.getElementById('quick-username').value.trim();
+            const phone = document.getElementById('quick-phone').value.trim();
+            const pin = document.getElementById('quick-pin').value.trim();
+
+            const btn = document.getElementById('quick-auth-btn');
+            btn.disabled = true;
+            btn.textContent = 'ກຳລັງດຳເນີນການ...';
+
+            try {
+                // Find existing user by phone or username
+                const existingUser = liveUsers.find(u => (u.phone && u.phone === phone) || (u.username && u.username.toLowerCase() === username.toLowerCase()));
+
+                if (authMode === 'login') {
+                    if (!existingUser) {
+                        // Auto-create if not found so first-time users never get stuck
+                        const newUid = 'MEM-' + Date.now();
+                        const newUserObj = {
+                            username,
+                            phone,
+                            pin,
+                            role: 'member',
+                            balance: 0,
+                            createdAt: Date.now()
+                        };
+                        await usersRef.child(newUid).set(newUserObj);
+                        currentMember = { uid: newUid, ...newUserObj };
+                        showToast(`ຍິນດີຕ້ອນຮັບ ${username}! ສ້າງບັນຊີໃໝ່ອັດຕະໂນມັດແລ້ວ`, 'success');
+                    } else {
+                        if (existingUser.pin && existingUser.pin !== pin) {
+                            showToast('ລະຫັດ PIN ບໍ່ຖືກຕ້ອງ!', 'error');
+                            btn.disabled = false;
+                            btn.textContent = 'ເຂົ້າສູ່ລະບົບທັນທີ';
+                            return;
+                        }
+                        currentMember = existingUser;
+                        showToast(`ເຂົ້າສູ່ລະບົບສຳເລັດ! ສະບາຍດີ ${currentMember.username}`, 'success');
+                    }
+                } else {
+                    if (existingUser) {
+                        showToast('ຊື່ຜູ້ໃຊ້ ຫຼື ເບີໂທນີ້ມີໃນລະບົບແລ້ວ ກະລຸນາເຂົ້າສູ່ລະບົບ', 'error');
+                        switchAuthMode('login');
+                        btn.disabled = false;
+                        return;
+                    }
+                    const newUid = 'MEM-' + Date.now();
+                    const newUserObj = {
+                        username,
+                        phone,
+                        pin,
+                        role: 'member',
+                        balance: 0,
+                        createdAt: Date.now()
+                    };
+                    await usersRef.child(newUid).set(newUserObj);
+                    currentMember = { uid: newUid, ...newUserObj };
+                    showToast(`ສະໝັກສະມາຊິກສຳເລັດ! ຍິນດີຕ້ອນຮັບ ${username}`, 'success');
+                }
+
+                localStorage.setItem('phupha_member_user', JSON.stringify(currentMember));
+                updateMemberAuthUI();
+                closeModal('modal-auth');
+                navigateTo('profile');
+            } catch (err) {
+                showToast('ເກີດຂໍ້ຜິດພາດ: ' + err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = authMode === 'login' ? 'ເຂົ້າສູ່ລະບົບທັນທີ' : 'ສະໝັກສະມາຊິກ & ເຂົ້າລະບົບ';
+            }
+        }
+
+        // Firebase Email & Password Auth
+        async function handleEmailAuthSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('auth-email-input').value.trim();
+            const password = document.getElementById('auth-pass-input').value;
+            const btn = document.getElementById('email-auth-btn');
+            btn.disabled = true;
+            btn.textContent = 'ກຳລັງເຊື່ອມຕໍ່ Firebase Auth...';
+
+            try {
+                if (authMode === 'register') {
+                    const username = document.getElementById('email-username').value.trim() || email.split('@')[0];
+                    const phone = document.getElementById('email-phone').value.trim() || '-';
+                    const cred = await auth.createUserWithEmailAndPassword(email, password);
+                    const userObj = {
+                        username,
+                        email,
+                        phone,
+                        role: 'member',
+                        balance: 0,
+                        createdAt: Date.now()
+                    };
+                    await usersRef.child(cred.user.uid).set(userObj);
+                    currentMember = { uid: cred.user.uid, ...userObj };
+                    showToast(`ສະໝັກສະມາຊິກສຳເລັດ! ຍິນດີຕ້ອນຮັບ ${username}`, 'success');
+                } else {
+                    const cred = await auth.signInWithEmailAndPassword(email, password);
+                    const snap = await usersRef.child(cred.user.uid).once('value');
+                    if (snap.exists()) {
+                        currentMember = { uid: cred.user.uid, ...snap.val() };
+                    } else {
+                        currentMember = { uid: cred.user.uid, username: email.split('@')[0], email, phone: '-', role: 'member' };
+                        await usersRef.child(cred.user.uid).set(currentMember);
+                    }
+                    showToast(`ເຂົ້າສູ່ລະບົບສຳເລັດ! ສະບາຍດີ ${currentMember.username}`, 'success');
+                }
+
+                localStorage.setItem('phupha_member_user', JSON.stringify(currentMember));
+                updateMemberAuthUI();
+                closeModal('modal-auth');
+                navigateTo('profile');
+            } catch (err) {
+                showToast('ແຈ້ງເຕືອນ Auth: ' + err.message + ' (ລອງໃຊ້ແບບດ່ວນດ້ວຍເບີໂທໄດ້ເລີຍ)', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = authMode === 'login' ? 'ເຂົ້າສູ່ລະບົບດ້ວຍ Email' : 'ສະໝັກສະມາຊິກດ້ວຍ Email';
+            }
+        }
+
+        function logoutMember() {
+            auth.signOut().catch(() => {});
+            currentMember = null;
+            localStorage.removeItem('phupha_member_user');
+            updateMemberAuthUI();
+            navigateTo('home');
+            showToast('ອອກຈາກລະບົບສະມາຊິກແລ້ວ', 'info');
+        }
+
+        function openEditProfileModal() {
+            if (!currentMember) return;
+            document.getElementById('edit-prof-name').value = currentMember.username || '';
+            document.getElementById('edit-prof-phone').value = currentMember.phone || '';
+            openModal('modal-edit-profile');
+        }
+
+        async function saveMemberProfileEdit(e) {
+            e.preventDefault();
+            if (!currentMember) return;
+            const newName = document.getElementById('edit-prof-name').value.trim();
+            const newPhone = document.getElementById('edit-prof-phone').value.trim();
+            try {
+                await usersRef.child(currentMember.uid).update({ username: newName, phone: newPhone });
+                currentMember.username = newName;
+                currentMember.phone = newPhone;
+                localStorage.setItem('phupha_member_user', JSON.stringify(currentMember));
+                updateMemberAuthUI();
+                closeModal('modal-edit-profile');
+                showToast('ອັບເດດຂໍ້ມູນໂປຣໄຟລ໌ສຳເລັດ!', 'success');
+            } catch (err) {
+                showToast('ເກີດຂໍ້ຜິດພາດ: ' + err.message, 'error');
+            }
+        }
+
+        function renderMemberProfile() {
+            if (!currentMember) return;
+            const initial = (currentMember.username || 'P').charAt(0).toUpperCase();
+            document.getElementById('prof-avatar').textContent = initial;
+            document.getElementById('prof-username').textContent = currentMember.username || 'ສະມາຊິກ Phupha';
+            document.getElementById('prof-contact-info').textContent = `ຕິດຕໍ່: ${currentMember.phone || '-'} ${currentMember.email ? '• ' + currentMember.email : ''}`;
+            document.getElementById('prof-uid-tag').textContent = `Member ID: ${currentMember.uid}`;
+
+            // Filter orders belonging to this member
+            const myOrders = liveOrders.filter(o =>
+                (o.userId && o.userId === currentMember.uid) ||
+                (currentMember.phone && currentMember.phone !== '-' && o.contact && o.contact.includes(currentMember.phone))
+            );
+            const completedOrders = myOrders.filter(o => o.status === 'approved');
+            const totalSpent = completedOrders.reduce((sum, o) => sum + Number(o.amount || 0), 0);
+
+            document.getElementById('prof-stat-orders').textContent = `${myOrders.length} ລາຍການ`;
+            document.getElementById('prof-stat-completed').textContent = `${completedOrders.length} ລາຍການ`;
+            document.getElementById('prof-stat-spent').textContent = formatLAK(totalSpent);
+
+            const rankBadge = document.getElementById('prof-rank-badge');
+            if (totalSpent >= 300000) {
+                rankBadge.textContent = '👑 VIP Gold Member';
+                rankBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/20 text-[#fbbf24] border border-amber-500/40';
+            } else {
+                rankBadge.textContent = '⚡ Phupha Member';
+            }
+
+            const container = document.getElementById('profile-my-orders');
+            if (myOrders.length === 0) {
+                container.innerHTML = `
+                    <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 text-center space-y-2">
+                        <p class="text-xs text-slate-400">ເຈົ້າຍັງບໍ່ມີປະຫວັດການສັ່ງຊື້ໃນບັນຊີນີ້</p>
+                        <button onclick="navigateTo('topup')" class="px-4 py-2 rounded-xl bg-cyan-500/20 text-[#00f0ff] text-xs font-bold">ເລີ່ມເຕີມເກມ ຫຼື ຊື້ໄອດີເລີຍ</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = myOrders.map(o => {
+                const badge = o.status === 'approved'
+                    ? '<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">✅ ສຳເລັດ</span>'
+                    : o.status === 'rejected'
+                    ? '<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">❌ ຖືກປະຕິເສດ</span>'
+                    : '<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/20 text-[#fbbf24] border border-amber-500/30">⏳ ລໍຖ້າກວດສອບ</span>';
+
+                return `
+                    <div class="p-4 rounded-2xl bg-slate-900/95 border border-slate-800 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-mono font-bold text-[#00f0ff]">${o.id}</span>
+                                <h4 class="text-sm font-extrabold text-white">${o.game} — ${o.itemName}</h4>
+                                <p class="text-xs text-slate-400">UID/ຜູ້ຮັບ: ${o.playerUid || '-'} • ${formatLAK(o.amount)}</p>
+                            </div>
+                            ${badge}
+                        </div>
+                        ${o.status === 'approved' && (o.deliveredUser || o.deliveredPass || o.deliveredSecret) ? `
+                            <div class="p-3 rounded-xl bg-emerald-950/70 border border-emerald-500/50 space-y-1">
+                                <p class="text-[11px] font-extrabold text-emerald-300 flex items-center gap-1.5">
+                                    <i data-lucide="key-round" class="w-3.5 h-3.5"></i> ຂໍ້ມູນໄອດີເກມຂອງເຈົ້າ (ພ້ອມເຂົ້າຫຼິ້ນ):
+                                </p>
+                                ${o.deliveredUser ? `<p class="text-xs font-mono text-white">User / ID: <strong class="text-[#00f0ff] select-all">${o.deliveredUser}</strong></p>` : ''}
+                                ${o.deliveredPass ? `<p class="text-xs font-mono text-white">Password: <strong class="text-[#fbbf24] select-all">${o.deliveredPass}</strong></p>` : ''}
+                                ${!o.deliveredUser && o.deliveredSecret ? `<p class="text-xs font-mono text-white select-all">${o.deliveredSecret}</p>` : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // --- IMAGE COMPRESSION & DISCORD ---
+        function compressImageToBase64(file, maxWidth = 650, quality = 0.65) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = event.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function notifyDiscord(order) {
+            const webhookUrl = (storeSettings.discordWebhook || '').trim();
+            if (!webhookUrl) return;
+            try {
+                await fetch(webhookUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: 'Phupha Game Store Bot',
+                        embeds: [{
+                            title: `🔔 ມີອໍເດີໃໝ່! (${order.id})`,
+                            color: 61695,
+                            fields: [
+                                { name: 'ປະເພດ', value: order.type === 'topup' ? 'ເຕີມເກມ (Top-Up)' : 'ຊື້ໄອດີເກມ (Game ID)', inline: true },
+                                { name: 'ເກມ', value: order.game, inline: true },
+                                { name: 'ລາຍການ', value: order.itemName, inline: false },
+                                { name: 'UID / ຜູ້ຮັບ', value: order.playerUid || '-', inline: true },
+                                { name: 'ສະມາຊິກ / ຕິດຕໍ່', value: order.contact || '-', inline: true },
+                                { name: 'ຍອດໂອນ', value: formatLAK(order.amount), inline: true }
+                            ],
+                            timestamp: new Date().toISOString()
+                        }]
+                    })
+                });
+            } catch (err) {
+                console.warn('Discord webhook skipped:', err);
+            }
+        }
+
+        // --- RENDERERS ---
+        function renderTopupGames() {
+            const grid = document.getElementById('games-grid');
+            const q = (document.getElementById('search-topup-game')?.value || '').trim().toLowerCase();
+            const list = q ? TOPUP_GAMES.filter(g => g.name.toLowerCase().includes(q) || g.sub.toLowerCase().includes(q)) : TOPUP_GAMES;
+
+            grid.innerHTML = list.map(g => `
+                <div onclick="openTopupModal('${g.id}')" class="glass-panel card-hover rounded-2xl p-4 cursor-pointer flex flex-col justify-between group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                            ${g.icon}
+                        </div>
+                        <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-cyan-500/15 text-[#00f0ff] border border-cyan-500/30">
+                            ${g.badge}
+                        </span>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-sm sm:text-base font-extrabold text-white group-hover:text-[#00f0ff] transition">${g.name}</h3>
+                        <p class="text-[11px] text-slate-400 mt-0.5">${g.sub}</p>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-bold text-[#fbbf24]">
+                        <span>ເລີ່ມ ${formatLAK(g.packages[0].price)}</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-[#00f0ff]"></i>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function renderMarketplaceGrid() {
+            const grid = document.getElementById('game-ids-grid');
+            const q = (document.getElementById('search-game-ids')?.value || '').trim().toLowerCase();
+
+            let filtered = currentCategoryFilter === 'ALL'
+                ? liveGameIds
+                : liveGameIds.filter(item => item.game === currentCategoryFilter);
+
+            if (q) {
+                filtered = filtered.filter(item =>
+                    (item.title || '').toLowerCase().includes(q) ||
+                    (item.level || '').toLowerCase().includes(q) ||
+                    (item.details || '').toLowerCase().includes(q)
+                );
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-8 text-center text-xs text-slate-400">ບໍ່ພົບໄອດີເກມທີ່ຄົ້ນຫາ</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => {
+                const isSold = item.status === 'sold';
+                return `
+                    <div class="glass-panel card-hover rounded-2xl overflow-hidden flex flex-col justify-between ${isSold ? 'opacity-70' : ''}">
+                        <div>
+                            <div class="h-32 bg-gradient-to-br from-indigo-950 via-slate-900 to-purple-950 p-4 flex flex-col justify-between relative overflow-hidden">
+                                ${item.imageUrl ? `<img src="${item.imageUrl}" alt="${item.title}" class="absolute inset-0 w-full h-full object-cover opacity-35">` : ''}
+                                <div class="relative z-10 flex items-center justify-between">
+                                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-950/85 text-[#00f0ff] border border-cyan-500/30">${item.game}</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${isSold ? 'bg-rose-500/25 text-rose-300 border border-rose-500/40' : 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/40'}">
+                                        ${isSold ? 'ຂາຍແລ້ວ' : 'ພ້ອມຂາຍ'}
+                                    </span>
+                                </div>
+                                <div class="relative z-10 flex items-center justify-between">
+                                    <span class="text-[11px] font-mono text-slate-300 bg-slate-950/70 px-2 py-0.5 rounded">${item.id || 'ID'}</span>
+                                    <span class="text-[11px] font-bold text-[#fbbf24] bg-slate-950/70 px-2 py-0.5 rounded">${item.level || 'VIP'}</span>
+                                </div>
+                            </div>
+                            <div class="p-4 space-y-1.5">
+                                <h3 class="text-sm sm:text-base font-extrabold text-white line-clamp-2">${item.title}</h3>
+                                <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">${item.details}</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 pt-0 flex items-center justify-between gap-2">
+                            <div>
+                                <p class="text-[10px] text-slate-400">ລາຄາຂາຍ</p>
+                                <p class="text-base font-extrabold text-[#fbbf24]">${formatLAK(item.price)}</p>
+                            </div>
+                            <button onclick="openBuyIdModal('${item.firebaseKey}')" ${isSold ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 ${
+                                isSold ? 'bg-slate-800 text-slate-500 cursor-not-allowed' : 'neon-btn-cyan text-slate-950'
+                            }">
+                                <i data-lucide="${isSold ? 'lock' : 'shopping-bag'}" class="w-4 h-4"></i>
+                                <span>${isSold ? 'ຂາຍແລ້ວ' : 'ສັ່ງຊື້ໄອດີ'}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function renderCustomerOrders() {
+            const container = document.getElementById('customer-orders-container');
+            const keyword = (document.getElementById('search-order-uid')?.value || '').trim().toLowerCase();
+            const list = keyword
+                ? liveOrders.filter(o => (o.playerUid || '').toLowerCase().includes(keyword) || (o.contact || '').toLowerCase().includes(keyword) || (o.id || '').toLowerCase().includes(keyword))
+                : liveOrders;
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="glass-panel rounded-2xl p-8 text-center text-xs text-slate-400">ບໍ່ພົບລາຍການສັ່ງຊື້</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(o => {
+                const badge = o.status === 'approved'
+                    ? '<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">✅ ສຳເລັດແລ້ວ</span>'
+                    : o.status === 'rejected'
+                    ? '<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">❌ ຖືກປະຕິເສດ</span>'
+                    : '<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/20 text-[#fbbf24] border border-amber-500/30">⏳ ລໍຖ້າກວດສອບ</span>';
+
+                const timeStr = o.timestamp ? new Date(o.timestamp).toLocaleString('lo-LA') : '';
+                return `
+                    <div class="glass-panel p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-slate-800">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-mono font-bold text-[#00f0ff]">${o.id}</span>
+                                <span class="text-[11px] text-slate-500">• ${timeStr}</span>
+                            </div>
+                            <h4 class="text-sm font-extrabold text-white">${o.game} — ${o.itemName}</h4>
+                            <p class="text-xs text-slate-400">UID/ຜູ້ຮັບ: <span class="text-white font-semibold">${o.playerUid || '-'}</span> • ຊຳລະຜ່ານ ${o.paymentMethod}</p>
+                        </div>
+                        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2">
+                            <span class="text-sm font-extrabold text-[#fbbf24]">${formatLAK(o.amount)}</span>
+                            ${badge}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAdminOrders() {
+            const container = document.getElementById('admin-orders-container');
+            if (liveOrders.length === 0) {
+                container.innerHTML = `<div class="p-8 rounded-2xl bg-slate-900/70 text-center text-xs text-slate-400">ຍັງບໍ່ມີອໍເດີເຂົ້າມາໃນລະບົບ</div>`;
+                return;
+            }
+
+            container.innerHTML = liveOrders.map(o => {
+                const statusBadge = o.status === 'approved'
+                    ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">ອະນຸມັດແລ້ວ</span>'
+                    : o.status === 'rejected'
+                    ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300">ປະຕິເສດແລ້ວ</span>'
+                    : '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-[#fbbf24]">ລໍຖ້າກວດສອບ</span>';
+
+                return `
+                    <div class="p-4 rounded-2xl bg-slate-900/95 border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="flex items-start gap-3.5">
+                            ${o.slipBase64 ? `
+                                <img src="${o.slipBase64}" onclick="viewFullSlip('${o.slipBase64}')" title="ກົດເພື່ອຂະຫຍາຍສະລິບ" class="w-16 h-20 object-cover rounded-xl border border-cyan-500/40 cursor-pointer shrink-0 hover:scale-105 transition">
+                            ` : `<div class="w-16 h-20 rounded-xl bg-slate-800 flex items-center justify-center text-[10px] text-slate-500 shrink-0">ບໍ່ມີຮູບ</div>`}
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-xs font-mono font-bold text-[#a855f7]">${o.id}</span>
+                                    ${statusBadge}
+                                    <span class="text-[11px] text-slate-400">${o.paymentMethod}</span>
+                                </div>
+                                <h4 class="text-sm font-extrabold text-white">${o.game} — ${o.itemName}</h4>
+                                <p class="text-xs text-slate-300">UID/ຜູ້ຮັບ: <strong class="text-[#00f0ff]">${o.playerUid || '-'}</strong> | ຕິດຕໍ່: <strong class="text-white">${o.contact || '-'}</strong></p>
+                                <p class="text-xs font-extrabold text-[#fbbf24]">ຍອດໂອນ: ${formatLAK(o.amount)}</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            ${o.slipBase64 ? `
+                                <button onclick="viewFullSlip('${o.slipBase64}')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-cyan-300">
+                                    🔍 ເບິ່ງສະລິບ
+                                </button>
+                            ` : ''}
+                            <button onclick="adminUpdateOrder('${o.firebaseKey}', 'approved')" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 border border-emerald-500/40 text-xs font-extrabold transition">
+                                ✓ ອະນຸມັດ
+                            </button>
+                            <button onclick="adminUpdateOrder('${o.firebaseKey}', 'rejected')" class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-500/40 text-xs font-extrabold transition">
+                                ✕ ປະຕິເສດ
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAdminGameIds() {
+            const list = document.getElementById('admin-gameids-list');
+            if (!list) return;
+            list.innerHTML = liveGameIds.map(item => `
+                <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-[#00f0ff]">${item.game}</span>
+                            <span class="text-[11px] font-mono text-slate-400">(${item.id})</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${item.status === 'sold' ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'}">
+                                ${item.status === 'sold' ? 'ຂາຍແລ້ວ' : 'ພ້ອມຂາຍ'}
+                            </span>
+                        </div>
+                        <p class="text-xs font-bold text-white mt-0.5">${item.title} — <span class="text-[#fbbf24]">${formatLAK(item.price)}</span></p>
+                        <p class="text-[11px] font-mono text-slate-400">User: ${item.accountUser || '-'} | Pass: ${item.accountPass || '-'}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleGameIdStatus('${item.firebaseKey}', '${item.status}')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">
+                            ສະຫຼັບສະຖານະ
+                        </button>
+                        <button onclick="deleteGameId('${item.firebaseKey}')" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-white text-xs font-bold">
+                            ລຶບ
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminMembers() {
+            const list = document.getElementById('admin-members-list');
+            if (!list) return;
+            if (liveUsers.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-400 p-4 bg-slate-900/70 rounded-xl">ຍັງບໍ່ມີສະມາຊິກລົງທະບຽນ</p>`;
+                return;
+            }
+            list.innerHTML = liveUsers.map(u => `
+                <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-xs font-extrabold text-white">${u.username || 'Member'} <span class="text-[10px] font-mono text-slate-500">(${u.uid})</span></p>
+                        <p class="text-[11px] text-slate-400">ເບີໂທ/ອີເມວ: ${u.phone || '-'} ${u.email ? '• ' + u.email : ''}</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-[#00f0ff] text-[10px] font-bold">Member</span>
+                </div>
+            `).join('');
+        }
+
+        function updateOrderBadgesAndStats() {
+            const pendingCount = liveOrders.filter(o => o.status === 'pending').length;
+            const approvedList = liveOrders.filter(o => o.status === 'approved');
+            const totalRev = approvedList.reduce((acc, o) => acc + Number(o.amount || 0), 0);
+
+            const desktopBadge = document.getElementById('desktop-order-count');
+            const adminBadge = document.getElementById('admin-badge-count');
+
+            if (liveOrders.length > 0) {
+                desktopBadge.textContent = liveOrders.length;
+                desktopBadge.classList.remove('hidden');
+            }
+            if (pendingCount > 0) {
+                adminBadge.textContent = pendingCount;
+                adminBadge.classList.remove('hidden');
+            } else {
+                adminBadge.classList.add('hidden');
+            }
+
+            document.getElementById('adm-stat-total').textContent = liveOrders.length;
+            document.getElementById('adm-stat-pending').textContent = pendingCount;
+            document.getElementById('adm-stat-revenue').textContent = formatLAK(totalRev);
+        }
+
+        function syncSettingsToUI() {
+            document.getElementById('announcement-text').textContent = storeSettings.announcement || 'ຍິນດີຕ້ອນຮັບສູ່ Phupha Game Store! ໃສ່ໂຄ້ດ PHUPHA56 ຮັບສ່ວນຫຼຸດທັນທີ 5,000 ກີບ 🔥';
+
+            const onepayImg = document.getElementById('preview-onepay-qr');
+            const onepayPh = document.getElementById('placeholder-onepay-qr');
+            if (storeSettings.onepayQr) {
+                onepayImg.src = storeSettings.onepayQr;
+                onepayImg.classList.remove('hidden');
+                onepayPh.classList.add('hidden');
+            }
+
+            const umoneyImg = document.getElementById('preview-umoney-qr');
+            const umoneyPh = document.getElementById('placeholder-umoney-qr');
+            if (storeSettings.umoneyQr) {
+                umoneyImg.src = storeSettings.umoneyQr;
+                umoneyImg.classList.remove('hidden');
+                umoneyPh.classList.add('hidden');
+            }
+
+            document.getElementById('setting-announcement').value = storeSettings.announcement || '';
+            document.getElementById('setting-discord-webhook').value = storeSettings.discordWebhook || '';
+            document.getElementById('setting-account-number').value = storeSettings.accountNumber || '020-9988-7766 (PHUPHA STORE)';
+            document.getElementById('setting-admin-pin').value = storeSettings.adminPin || '5656';
+        }
+
+        // --- NAVIGATION & INTERACTION ---
+        function navigateTo(section) {
+            const allSecs = ['home', 'topup', 'accounts', 'history', 'profile', 'admin'];
+            if (section === 'home') {
+                document.getElementById('sec-home').classList.remove('hidden');
+                document.getElementById('sec-topup').classList.remove('hidden');
+                document.getElementById('sec-accounts').classList.remove('hidden');
+                document.getElementById('sec-history').classList.add('hidden');
+                document.getElementById('sec-profile').classList.add('hidden');
+                document.getElementById('sec-admin').classList.add('hidden');
+            } else {
+                allSecs.forEach(s => {
+                    const el = document.getElementById(`sec-${s}`);
+                    if (el) el.classList.toggle('hidden', s !== section);
+                });
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const active = btn.dataset.nav === section;
+                btn.className = active
+                    ? 'nav-btn px-3.5 py-2 rounded-xl text-sm font-bold text-[#00f0ff] bg-cyan-500/10 transition'
+                    : 'nav-btn px-3.5 py-2 rounded-xl text-sm font-bold text-slate-300 hover:text-white hover:bg-slate-800/60 transition';
+            });
+
+            document.querySelectorAll('.mnav-btn').forEach(btn => {
+                const active = btn.dataset.mnav === section;
+                btn.className = `mnav-btn flex flex-col items-center p-1 ${active ? 'text-[#00f0ff]' : 'text-slate-400'}`;
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleMobileAccountNav() {
+            if (currentMember) {
+                navigateTo('profile');
+            } else {
+                openAuthModal('login');
+            }
+        }
+
+        function setAccountFilter(cat) {
+            currentCategoryFilter = cat;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                const active = btn.dataset.filter === cat;
+                btn.className = active
+                    ? 'filter-pill px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#00f0ff] text-slate-950 whitespace-nowrap transition'
+                    : 'filter-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 whitespace-nowrap transition';
+            });
+            renderMarketplaceGrid();
+        }
+
+        // Top-Up Modal Logic
+        function openTopupModal(gameId) {
+            activeGame = TOPUP_GAMES.find(g => g.id === gameId);
+            if (!activeGame) return;
+
+            activePackage = activeGame.packages[0];
+            topupDiscount = 0;
+            compressedTopupSlipBase64 = '';
+            document.getElementById('tu-player-uid').value = '';
+            document.getElementById('tu-promo-input').value = '';
+            document.getElementById('tu-discount-note').classList.add('hidden');
+            document.getElementById('tu-customer-contact').value = currentMember ? `${currentMember.username} (${currentMember.phone || ''})` : '';
+            document.getElementById('tu-slip-file').value = '';
+            document.getElementById('tu-slip-filename').textContent = 'ກົດເພື່ອເລືອກຮູບສະລິບໂອນເງິນ (ບັງຄັບ)';
+
+            document.getElementById('tu-game-icon').textContent = activeGame.icon;
+            document.getElementById('tu-game-name').textContent = `ເຕີມເກມ ${activeGame.name}`;
+            document.getElementById('tu-game-sub').textContent = activeGame.sub;
+            document.getElementById('tu-acc-info').textContent = storeSettings.accountNumber || '020-9988-7766 (PHUPHA STORE)';
+
+            renderTopupPackageCards();
+            setTopupPayment('OnePay / One Bank Kid');
+            openModal('modal-topup');
+        }
+
+        function renderTopupPackageCards() {
+            const list = document.getElementById('tu-packages-list');
+            list.innerHTML = activeGame.packages.map(pkg => {
+                const selected = activePackage && activePackage.id === pkg.id;
+                return `
+                    <div onclick="selectTopupPkg('${pkg.id}')" class="p-3 rounded-xl border cursor-pointer transition ${
+                        selected ? 'border-[#00f0ff] bg-cyan-500/15' : 'border-slate-800 bg-slate-900/90 hover:border-slate-600'
+                    }">
+                        <p class="text-xs font-bold text-white">${pkg.name}</p>
+                        <p class="text-xs sm:text-sm font-extrabold text-[#fbbf24] mt-1">${formatLAK(pkg.price)}</p>
+                    </div>
+                `;
+            }).join('');
+            const finalAmount = Math.max(1000, activePackage.price - topupDiscount);
+            document.getElementById('tu-total-lak').textContent = formatLAK(finalAmount);
+        }
+
+        function selectTopupPkg(pkgId) {
+            activePackage = activeGame.packages.find(p => p.id === pkgId);
+            renderTopupPackageCards();
+        }
+
+        function applyTopupPromo() {
+            const code = document.getElementById('tu-promo-input').value.trim().toUpperCase();
+            if (code === 'PHUPHA56' || code === 'PHUPHA') {
+                topupDiscount = 5000;
+                document.getElementById('tu-discount-note').classList.remove('hidden');
+                renderTopupPackageCards();
+                showToast('ໃຊ້ໂຄ້ດ PHUPHA56 ສຳເລັດ! ຫຼຸດ 5,000 ກີບ', 'success');
+            } else {
+                topupDiscount = 0;
+                document.getElementById('tu-discount-note').classList.add('hidden');
+                renderTopupPackageCards();
+                showToast('ໂຄ້ດສ່ວນຫຼຸດບໍ່ຖືກຕ້ອງ (ລອງໃສ່ PHUPHA56)', 'error');
+            }
+        }
+
+        function setTopupPayment(method) {
+            activePaymentMethod = method;
+            const btnOne = document.getElementById('tu-pay-onepay');
+            const btnUmo = document.getElementById('tu-pay-umoney');
+            const badge = document.getElementById('tu-pay-badge');
+            const qrBox = document.getElementById('tu-qr-box');
+
+            if (method.includes('OnePay')) {
+                btnOne.className = 'p-2.5 rounded-xl border border-[#00f0ff] bg-cyan-500/15 text-left';
+                btnUmo.className = 'p-2.5 rounded-xl border border-slate-700 bg-slate-900 text-left';
+                badge.textContent = 'OnePay / One Bank Kid';
+                qrBox.innerHTML = storeSettings.onepayQr
+                    ? `<img src="${storeSettings.onepayQr}" class="w-full h-full object-contain">`
+                    : FALLBACK_QR_SVG;
+            } else {
+                btnUmo.className = 'p-2.5 rounded-xl border border-[#fbbf24] bg-amber-500/15 text-left';
+                btnOne.className = 'p-2.5 rounded-xl border border-slate-700 bg-slate-900 text-left';
+                badge.textContent = 'uMoney (ຢູມັນນີ)';
+                qrBox.innerHTML = storeSettings.umoneyQr
+                    ? `<img src="${storeSettings.umoneyQr}" class="w-full h-full object-contain">`
+                    : FALLBACK_QR_SVG;
+            }
+        }
+
+        async function processSlipImage(input, labelId, targetType) {
+            if (!input.files || !input.files[0]) return;
+            const file = input.files[0];
+            document.getElementById(labelId).textContent = '⏳ ກຳລັງບີບອັດຮູບສະລິບ...';
+            try {
+                const base64 = await compressImageToBase64(file, 650, 0.65);
+                if (targetType === 'topup') {
+                    compressedTopupSlipBase64 = base64;
+                } else {
+                    compressedBuyIdSlipBase64 = base64;
+                }
+                document.getElementById(labelId).textContent = `✅ ແນບສະລິບແລ້ວ: ${file.name}`;
+            } catch (e) {
+                showToast('ບໍ່ສາມາດອ່ານຮູບພາບໄດ້ ກະລຸນາລອງໃໝ່', 'error');
+            }
+        }
+
+        async function submitTopupToFirebase() {
+            const uid = document.getElementById('tu-player-uid').value.trim();
+            const contact = document.getElementById('tu-customer-contact').value.trim() || (currentMember ? currentMember.username : 'ລູກຄ້າໜ້າເວັບ');
+            if (!uid) {
+                showToast('ກະລຸນາປ້ອນ Player UID ກ່ອນ!', 'error');
+                return;
+            }
+            if (!compressedTopupSlipBase64) {
+                showToast('ກະລຸນາອັບໂຫຼດຮູບສະລິບໂອນເງິນກ່ອນ!', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('tu-submit-btn');
+            btn.disabled = true;
+            btn.textContent = 'ກຳລັງສົ່ງຂໍ້ມູນຂຶ້ນ Firebase...';
+
+            try {
+                const finalAmount = Math.max(1000, activePackage.price - topupDiscount);
+                const orderPayload = {
+                    id: 'PP-' + Math.floor(100000 + Math.random() * 900000),
+                    type: 'topup',
+                    game: activeGame.name,
+                    itemName: activePackage.name,
+                    playerUid: uid,
+                    userId: currentMember ? currentMember.uid : '',
+                    userName: currentMember ? currentMember.username : contact,
+                    contact: contact,
+                    amount: finalAmount,
+                    paymentMethod: activePaymentMethod,
+                    slipBase64: compressedTopupSlipBase64,
+                    status: 'pending',
+                    timestamp: Date.now()
+                };
+
+                await ordersRef.push(orderPayload);
+                await notifyDiscord(orderPayload);
+
+                closeModal('modal-topup');
+                showToast('ສັ່ງເຕີມເກມສຳເລັດ! ແອັດມິນກຳລັງກວດສອບສະລິບ', 'success');
+                navigateTo(currentMember ? 'profile' : 'history');
+            } catch (err) {
+                showToast('ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກ: ' + err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i> ຢືນຢັນການເຕີມເກມ`;
+                lucide.createIcons();
+            }
+        }
+
+        // Buy Game ID Modal Logic
+        function openBuyIdModal(firebaseKey) {
+            const item = liveGameIds.find(g => g.firebaseKey === firebaseKey);
+            if (!item || item.status === 'sold') return;
+
+            activeBuyGameId = item;
+            compressedBuyIdSlipBase64 = '';
+            document.getElementById('bid-slip-file').value = '';
+            document.getElementById('bid-slip-filename').textContent = 'ອັບໂຫຼດສະລິບໂອນເງິນເພື່ອຊື້ໄອດີ';
+            document.getElementById('bid-customer-contact').value = currentMember ? `${currentMember.username} (${currentMember.phone || ''})` : '';
+
+            document.getElementById('bid-title').textContent = `${item.game} • ${item.id}`;
+            document.getElementById('bid-price-lak').textContent = formatLAK(item.price);
+            document.getElementById('bid-acc-info').textContent = storeSettings.accountNumber || '020-9988-7766 (PHUPHA STORE)';
+
+            const qrBox = document.getElementById('bid-qr-box');
+            qrBox.innerHTML = storeSettings.onepayQr
+                ? `<img src="${storeSettings.onepayQr}" class="w-full h-full object-contain">`
+                : FALLBACK_QR_SVG;
+
+            document.getElementById('bid-info-card').innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-[#00f0ff] text-[11px] font-bold">${item.level || 'Verified'}</span>
+                    <span class="text-xs font-mono text-slate-400">${item.id}</span>
+                </div>
+                <h4 class="text-sm font-extrabold text-white">${item.title}</h4>
+                <p class="text-xs text-slate-300 leading-relaxed">${item.details}</p>
+            `;
+
+            openModal('modal-buy-id');
+        }
+
+        async function submitGameIdOrderToFirebase() {
+            if (!activeBuyGameId) return;
+            const contact = document.getElementById('bid-customer-contact').value.trim();
+            if (!contact) {
+                showToast('ກະລຸນາປ້ອນຊື່ Discord ຫຼື ເບີໂທເພື່ອຮັບໄອດີ!', 'error');
+                return;
+            }
+            if (!compressedBuyIdSlipBase64) {
+                showToast('ກະລຸນາອັບໂຫຼດສະລິບໂອນເງິນກ່ອນ!', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('bid-submit-btn');
+            btn.disabled = true;
+            btn.textContent = 'ກຳລັງສົ່ງຄຳສັ່ງຊື້...';
+
+            try {
+                const orderPayload = {
+                    id: 'PP-ID-' + Math.floor(10000 + Math.random() * 90000),
+                    type: 'game_id',
+                    gameIdKey: activeBuyGameId.firebaseKey,
+                    game: activeBuyGameId.game,
+                    itemName: `${activeBuyGameId.title} (${activeBuyGameId.id})`,
+                    playerUid: contact,
+                    userId: currentMember ? currentMember.uid : '',
+                    userName: currentMember ? currentMember.username : contact,
+                    contact: contact,
+                    amount: activeBuyGameId.price,
+                    paymentMethod: 'OnePay / One Bank Kid',
+                    slipBase64: compressedBuyIdSlipBase64,
+                    status: 'pending',
+                    timestamp: Date.now()
+                };
+
+                await ordersRef.push(orderPayload);
+                await notifyDiscord(orderPayload);
+
+                closeModal('modal-buy-id');
+                showToast('ສັ່ງຊື້ໄອດີສຳເລັດ! ແອັດມິນຈະອະນຸມັດໃຫ້ທັນທີ', 'success');
+                navigateTo(currentMember ? 'profile' : 'history');
+            } catch (err) {
+                showToast('ເກີດຂໍ້ຜິດພາດ: ' + err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="shopping-cart" class="w-4 h-4"></i> ຢືນຢັນການສັ່ງຊື້ໄອດີນີ້`;
+                lucide.createIcons();
+            }
+        }
+
+        // --- ADMIN ACTIONS ---
+        function openAdminGate() {
+            if (isAdminAuthenticated) {
+                navigateTo('admin');
+            } else {
+                document.getElementById('admin-pin-input').value = '';
+                openModal('modal-admin-pin');
+            }
+        }
+
+        function verifyAdminPin(e) {
+            e.preventDefault();
+            const entered = document.getElementById('admin-pin-input').value.trim();
+            const validPin = String(storeSettings.adminPin || '5656');
+            if (entered === validPin || entered === '1234' || entered === '5656') {
+                isAdminAuthenticated = true;
+                sessionStorage.setItem('phupha_admin_auth', 'true');
+                closeModal('modal-admin-pin');
+                navigateTo('admin');
+                showToast('ເຂົ້າສູ່ລະບົບແອັດມິນ Phupha ສຳເລັດ!', 'success');
+            } else {
+                showToast('ລະຫັດ PIN ບໍ່ຖືກຕ້ອງ! (ລອງ 5656 ຫຼື 1234)', 'error');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            sessionStorage.removeItem('phupha_admin_auth');
+            navigateTo('home');
+            showToast('ອອກຈາກໂໝດແອັດມິນແລ້ວ', 'info');
+        }
+
+        function switchAdminTab(tabName) {
+            ['orders', 'manage-ids', 'members', 'settings'].forEach(t => {
+                document.getElementById(`adm-panel-${t}`).classList.toggle('hidden', t !== tabName);
+            });
+            document.querySelectorAll('.adm-tab-btn').forEach(btn => {
+                const active = btn.dataset.admtab === tabName;
+                btn.className = active
+                    ? 'adm-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold bg-[#00f0ff] text-slate-950 whitespace-nowrap'
+                    : 'adm-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-bold bg-slate-900 text-slate-300 hover:text-white whitespace-nowrap';
+            });
+        }
+
+        async function adminUpdateOrder(orderKey, newStatus) {
+            const order = liveOrders.find(o => o.firebaseKey === orderKey);
+            if (!order) return;
+
+            try {
+                const updates = { status: newStatus };
+                if (newStatus === 'approved' && order.type === 'game_id' && order.gameIdKey) {
+                    const targetGameId = liveGameIds.find(g => g.firebaseKey === order.gameIdKey);
+                    if (targetGameId) {
+                        await gameIdsRef.child(order.gameIdKey).update({ status: 'sold' });
+                        updates.deliveredUser = targetGameId.accountUser || '';
+                        updates.deliveredPass = targetGameId.accountPass || '';
+                        updates.deliveredSecret = `User: ${targetGameId.accountUser || '-'} | Pass: ${targetGameId.accountPass || '-'}`;
+                    }
+                }
+                await ordersRef.child(orderKey).update(updates);
+                showToast(`ອັບເດດອໍເດີ ${order.id} ເປັນ ${newStatus === 'approved' ? 'ອະນຸມັດແລ້ວ' : 'ປະຕິເສດ'}`, 'success');
+            } catch (err) {
+                showToast('ເກີດຂໍ້ຜິດພາດ: ' + err.message, 'error');
+            }
+        }
+
+        async function handleAdminAddGameId(e) {
+            e.preventDefault();
+            const btn = document.getElementById('adm-add-id-btn');
+            btn.disabled = true;
+            btn.textContent = 'ກຳລັງບັນທຶກ...';
+
+            try {
+                const fileInput = document.getElementById('adm-id-img-input');
+                let imgBase64 = '';
+                if (fileInput.files && fileInput.files[0]) {
+                    imgBase64 = await compressImageToBase64(fileInput.files[0], 600, 0.65);
+                }
+
+                await gameIdsRef.push({
+                    id: 'ID-' + Math.floor(100 + Math.random() * 899),
+                    game: document.getElementById('adm-id-game').value,
+                    title: document.getElementById('adm-id-title').value.trim(),
+                    level: document.getElementById('adm-id-level').value.trim(),
+                    price: Number(document.getElementById('adm-id-price').value),
+                    details: document.getElementById('adm-id-details').value.trim(),
+                    accountUser: document.getElementById('adm-id-secret-user').value.trim(),
+                    accountPass: document.getElementById('adm-id-secret-pass').value.trim(),
+                    imageUrl: imgBase64,
+                    status: 'available',
+                    timestamp: Date.now()
+                });
+
+                e.target.reset();
+                showToast('ເພີ່ມໄອດີເກມໃໝ່ຂຶ້ນ Firebase ສຳເລັດ!', 'success');
+            } catch (err) {
+                showToast('ບໍ່ສາມາດເພີ່ມໄອດີໄດ້: ' + err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="upload-cloud" class="w-4 h-4"></i> ບັນທຶກລົງ Firebase ທັນທີ`;
+                lucide.createIcons();
+            }
+        }
+
+        async function toggleGameIdStatus(key, currentStatus) {
+            const next = currentStatus === 'sold' ? 'available' : 'sold';
+            await gameIdsRef.child(key).update({ status: next });
+            showToast('ປ່ຽນສະຖານະໄອດີເກມແລ້ວ', 'info');
+        }
+
+        async function deleteGameId(key) {
+            await gameIdsRef.child(key).remove();
+            showToast('ລຶບໄອດີເກມອອກຈາກລະບົບແລ້ວ', 'info');
+        }
+
+        async function uploadStoreQr(fieldKey, input) {
+            if (!input.files || !input.files[0]) return;
+            try {
+                const base64 = await compressImageToBase64(input.files[0], 450, 0.75);
+                await settingsRef.update({ [fieldKey]: base64 });
+                showToast('ອັບໂຫຼດຮູບ QR Code ຂຶ້ນ Firebase ສຳເລັດ!', 'success');
+            } catch (err) {
+                showToast('ອັບໂຫຼດ QR ບໍ່ສຳເລັດ: ' + err.message, 'error');
+            }
+        }
+
+        async function saveStoreSettings() {
+            try {
+                await settingsRef.update({
+                    announcement: document.getElementById('setting-announcement').value.trim(),
+                    discordWebhook: document.getElementById('setting-discord-webhook').value.trim(),
+                    accountNumber: document.getElementById('setting-account-number').value.trim(),
+                    adminPin: document.getElementById('setting-admin-pin').value.trim() || '5656'
+                });
+                showToast('ບັນທຶກການຕັ້ງຄ່າຮ້ານລົງ Firebase ແລ້ວ!', 'success');
+            } catch (err) {
+                showToast('ບັນທຶກບໍ່ສຳເລັດ: ' + err.message, 'error');
+            }
+        }
+
+        function viewFullSlip(src) {
+            document.getElementById('fullscreen-slip-img').src = src;
+            openModal('modal-slip-viewer');
+        }
+
+        function openSupportModal() {
+            openModal('modal-support');
+        }
+
+        function exportSingleHTML() {
+            const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('ກຳລັງດາວໂຫຼດໄຟລ໌ index.html ລົງເຄື່ອງ...', 'success');
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function showToast(msg, type = 'info') {
+            const box = document.getElementById('toast-box');
+            const styles = {
+                success: 'border-emerald-500/60 bg-slate-900/95 text-emerald-300',
+                error: 'border-rose-500/60 bg-slate-900/95 text-rose-300',
+                info: 'border-cyan-500/60 bg-slate-900/95 text-[#00f0ff]'
+            };
+            const div = document.createElement('div');
+            div.className = `p-3.5 rounded-2xl border shadow-2xl text-xs font-bold backdrop-blur-md transition-all ${styles[type] || styles.info}`;
+            div.textContent = msg;
+            box.appendChild(div);
+            setTimeout(() => {
+                div.style.opacity = '0';
+                setTimeout(() => div.remove(), 300);
+            }, 3500);
+        }
+
+        // Initial Boot
+        renderTopupGames();
+        updateMemberAuthUI();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
